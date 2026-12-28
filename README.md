@@ -6,7 +6,7 @@ Independent phone-first reading-plan app. This project does not connect to or mo
 
 The intended public site is `https://weiyyu.github.io/daily-word-web/`, backed by a NEW independent Supabase project. It is the actual site, not a separate test site. The old prayer-care Supabase project is blocked in code. See [CLOUD_DEPLOY_zh-TW.md](CLOUD_DEPLOY_zh-TW.md) and [LINE_SETUP_zh-TW.md](LINE_SETUP_zh-TW.md). The GitHub Pages workflow refuses to publish without a new Project URL and publishable key. Never put a secret/service-role key in GitHub variables or `VITE_` settings.
 
-The new Supabase project has not yet been connected or published. The Node/SQLite demo below remains for local interface testing only.
+The cloud backend uses the independent `qqxpycasicgxjybqwbjt` Supabase project. GitHub Pages publishes this repository after its Actions workflow passes. The Node/SQLite demo below remains for local interface testing only.
 
 ## Run
 

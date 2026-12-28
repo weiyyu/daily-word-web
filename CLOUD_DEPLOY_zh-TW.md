@@ -2,6 +2,8 @@
 
 目標只有一個網站：`https://weiyyu.github.io/daily-word-web/`。GitHub Pages 提供畫面，新的 Supabase 專案負責帳號、讀經勾選、小組與經文正文。它不讀寫禱告祭壇資料庫。
 
+目前已建立獨立專案 `qqxpycasicgxjybqwbjt`，並匯入 365 天出處、部署 `reading-auth`。小組長授權碼已隨機產生，Supabase 內只保存 Secret，本機加密副本可在原 Windows 帳號執行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\show-leader-code.ps1` 查看；不要貼到聊天或 GitHub。
+
 ## 需要管理者提供的資料
 
 1. 在 Supabase 建立**新的空白專案**，例如 `daily-word-web`。完成後到 Project Settings → API / Data API，取得 **Project URL**（`https://<新代碼>.supabase.co`）及 **publishable key** (`sb_publishable_...`)。這兩項可用於前端；**不要提供** `sb_secret_...` 或 service_role key。
