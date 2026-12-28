@@ -48,7 +48,7 @@ export function createCloudApi({client,url,key,siteUrl,lineEnabled=false}){
   if(path==='/logout'){unwrap(await client.auth.signOut());return {ok:true}}
   if(path==='/line/start'){
    if(!lineEnabled)throw Error('LINE 登入尚未設定');
-   unwrap(await client.auth.signInWithOAuth({provider:'custom:line',options:{redirectTo:siteUrl,scopes:'openid profile'}}));return {ok:true};
+   unwrap(await client.auth.signInWithOAuth({provider:'custom:line-web',options:{redirectTo:siteUrl,scopes:'openid profile'}}));return {ok:true};
   }
   if(path==='/leader')return edge('leader',body);
   if(path.startsWith('/text/'))return edge('text',{version:path.split('/').at(-1)});

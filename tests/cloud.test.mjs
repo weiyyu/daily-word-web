@@ -135,3 +135,12 @@ test('cloud adapter keeps group actions on authenticated RPCs', async () => {
     { name: 'dw_remove_member', args: { p_group: 'a', p_user: 'member-1' } },
   ]);
 });
+
+test('LINE cloud login uses the manual OAuth2 provider', async () => {
+  let request;
+  const client = { auth: { signInWithOAuth: async options => { request = options; return { data: { url: 'https://access.line.me' }, error: null }; } } };
+  const siteUrl = 'https://weiyyu.github.io/daily-word-web/';
+  const api = createCloudApi({ client, url: 'https://newdailyword.supabase.co', key: 'sb_publishable_test', siteUrl, lineEnabled: true });
+  assert.deepEqual(await api('/line/start'), { ok: true });
+  assert.deepEqual(request, { provider: 'custom:line-web', options: { redirectTo: siteUrl, scopes: 'openid profile' } });
+});

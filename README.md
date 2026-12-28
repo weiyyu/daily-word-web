@@ -6,7 +6,7 @@ Independent phone-first reading-plan app. This project does not connect to or mo
 
 The intended public site is `https://weiyyu.github.io/daily-word-web/`, backed by a NEW independent Supabase project. It is the actual site, not a separate test site. The old prayer-care Supabase project is blocked in code. See [CLOUD_DEPLOY_zh-TW.md](CLOUD_DEPLOY_zh-TW.md) and [LINE_SETUP_zh-TW.md](LINE_SETUP_zh-TW.md). The GitHub Pages workflow refuses to publish without a new Project URL and publishable key. Never put a secret/service-role key in GitHub variables or `VITE_` settings.
 
-The cloud backend uses the independent `qqxpycasicgxjybqwbjt` Supabase project. GitHub Pages publishes this repository after its Actions workflow passes. The Node/SQLite demo below remains for local interface testing only.
+The cloud backend uses the independent `qqxpycasicgxjybqwbjt` Supabase project. GitHub Pages publishes this repository after its Actions workflow passes. The Node/SQLite demo below remains for local interface testing only. The cloud LINE login uses Supabase's manual OAuth2 provider `custom:line-web`; the legacy local Node callback below is a separate implementation.
 
 ## Run
 
@@ -45,6 +45,6 @@ Legacy self-hosted Node option only: `npm run build`, set environment variables 
 `npm test` verifies date boundaries, auth, group consent/approval, cross-account access denial, role escalation denial, idempotent completion, member exit and session revocation.
 `npm run build` builds the frontend; `npm run test:ui` tests responsive UI against the running local demo.
 
-This is a local V1, not yet publicly deployed. Cloud SQL/RLS and browser demo have local tests, but real Supabase/LINE sign-in is unverified until the new project and callback are configured. Before inviting real users, add password recovery (username-only accounts have no real email), privacy/terms pages, backups with a restore drill, and account deletion/export. The older prayer-care backup does not cover this project. Node SQLite currently emits an experimental-feature notice.
+The V1 site is deployed on GitHub Pages. Cloud SQL/RLS and account-password sign-in were tested against the independent Supabase project; LINE login must be retested after the manual OAuth2 provider is enabled. Before inviting real users, add password recovery (username-only accounts have no real email), privacy/terms pages, backups with a restore drill, and account deletion/export. The older prayer-care backup does not cover this project. Node SQLite currently emits an experimental-feature notice.
 
 Photo asset: https://images.unsplash.com/photo-1504052434569-70ad5836ab65 (downloaded copy at public/reading.jpg). Temporary app icon copied independently from prayer-care-web; no runtime reference to that project. No YouVersion logos, content or code are used. Design references reading-plan concepts, not an official affiliation.
