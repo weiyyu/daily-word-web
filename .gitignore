@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/
+.env
+.env.*
+!.env.example
+!.env.cloud.example
+*.log
+test-results/
+playwright-report/
+qa/
+supabase/.temp/
