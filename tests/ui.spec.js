@@ -30,6 +30,8 @@ test("phone reading, persistent checks, reader, calendar, groups", async ({
     "aria-checked",
     "true",
   );
+  await page.getByRole("button", { name: "進度", exact: true }).click();
+  await page.getByRole("button", { name: "2027/01/01", exact: false }).click();
   await page.getByRole("button", { name: "開始閱讀", exact: true }).click();
   await expect(page.locator(".reader-version")).toHaveText("和合本");
   await expect(page.locator(".scripture-chapter").first()).toBeVisible();
@@ -38,6 +40,17 @@ test("phone reading, persistent checks, reader, calendar, groups", async ({
   await page.setViewportSize({ width: 320, height: 740 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator(".reader-footer > button").nth(1)).toBeVisible();
+  await expect(page.getByRole("button", { name: "上一段" })).toBeDisabled();
+  await page.getByRole("button", { name: "下一段" }).click();
+  await expect(page.getByRole("heading", { name: "創世記 4-7" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "上一段" })).toBeEnabled();
+  await page.getByRole("button", { name: "上一段" }).click();
+  await expect(page.getByRole("heading", { name: "創世記 1-3" })).toBeVisible();
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.locator(".verse-selectable").first().dispatchEvent("pointerdown", { pointerType: "touch" });
+  await page.waitForTimeout(650);
+  await expect.poll(() => page.evaluate(() => getSelection().toString().length)).toBeGreaterThan(3);
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("創世記 1");
   await page.screenshot({ path: "qa/phone-reader.png", fullPage: true });
   await page.getByRole("button", { name: "返回今日讀經" }).click();
   await page.getByRole("button", { name: "進度", exact: true }).click();
@@ -89,6 +102,17 @@ test("combined verse numbers stay together in the phone reader", async ({ page }
   await expect(page.getByText("〔原檔無獨立文字〕")).toHaveCount(0);
   await page.screenshot({ path: "qa/phone-merged-verse.png" });
 });
+test("future reading can turn pages but cannot be checked", async ({ page }) => {
+  await page.goto("http://127.0.0.1:5190/");
+  await page.getByRole("button", { name: "體驗組員" }).click();
+  await page.getByRole("button", { name: "進度", exact: true }).click();
+  await page.getByRole("button", { name: "2027/01/08", exact: false }).click();
+  await page.getByRole("button", { name: "開始閱讀", exact: true }).click();
+  await expect(page.getByRole("button", { name: "尚未到這一天" })).toBeDisabled();
+  await page.getByRole("button", { name: "下一段" }).click();
+  await expect(page.getByRole("button", { name: "上一段" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "尚未到這一天" })).toBeDisabled();
+});
 test("small phone and desktop fit", async ({ page }) => {
   await page.goto("http://127.0.0.1:5190/");
   await page.getByRole("button", { name: "體驗組員" }).click();
@@ -121,6 +145,9 @@ test("leader searches directory and directly adds a member", async ({
   const group = page
     .locator("section.group")
     .filter({ has: page.getByRole("heading", { name, exact: true }) });
+  await expect(group.locator(".invite")).not.toBeVisible();
+  await group.locator("summary").click();
+  await expect(group.locator(".invite")).toBeVisible();
   await group.getByRole("button", { name: "加入組員", exact: true }).click();
   await page.getByRole("searchbox", { name: "搜尋使用者名字" }).fill("柏翰");
   const row = page
@@ -137,4 +164,20 @@ test("leader searches directory and directly adds a member", async ({
   await expect(
     group.getByRole("button", { name: "查看 柏翰 的進度", exact: true }),
   ).toBeVisible();
+  await group.getByRole("button", { name: "查看 柏翰 的進度", exact: true }).click();
+  await expect(page.getByRole("region", { name: "組員讀經摘要" })).toContainText("已完成天數");
+  await page.getByRole("dialog").getByRole("button", { name: "關閉" }).click();
+  await group.getByRole("button", { name: `更改 ${name} 名稱` }).click();
+  const renamed = name + "-更新";
+  await page.getByRole("dialog").getByLabel("小組名稱").fill(renamed);
+  await page.getByRole("button", { name: "儲存名稱" }).click();
+  const updated = page.locator("section.group").filter({ has: page.getByRole("heading", { name: renamed, exact: true }) });
+  await expect(updated).toBeVisible();
+  await updated.getByRole("button", { name: `刪除 ${renamed}` }).click();
+  await expect(page.getByRole("dialog")).toContainText("個人的讀經紀錄會保留");
+  await page.getByRole("dialog").getByRole("button", { name: "取消" }).click();
+  await expect(updated).toBeVisible();
+  await updated.getByRole("button", { name: `刪除 ${renamed}` }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "刪除小組" }).click();
+  await expect(updated).toHaveCount(0);
 });

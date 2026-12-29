@@ -355,6 +355,18 @@ export function createApp(options = {}) {
     );
     res.json({ ok: true });
   });
+  app.put("/api/groups/:id", auth, (req, res) => {
+    const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
+    if (!name || name.length > 60) throw fail(400, "小組名稱須為 1–60 字");
+    const result = db.prepare("UPDATE groups SET name=? WHERE id=? AND leader=?").run(name, req.params.id, req.user.id);
+    if (!result.changes) throw fail(403, "只有小組長可修改這個小組");
+    res.json({ ok: true });
+  });
+  app.delete("/api/groups/:id", auth, (req, res) => {
+    const result = db.prepare("DELETE FROM groups WHERE id=? AND leader=?").run(req.params.id, req.user.id);
+    if (!result.changes) throw fail(403, "只有小組長可刪除這個小組");
+    res.json({ ok: true });
+  });
   app.post("/api/groups/join", auth, limiter, (req, res) => {
     const g = db.prepare("SELECT * FROM groups WHERE code=?").get(
       String(req.body.code ?? "")

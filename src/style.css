@@ -577,6 +577,62 @@ progress::-webkit-progress-value {
   font-size: 15px;
   margin-left: 8px;
 }
+.invite-details {
+  margin: 8px 0 12px;
+}
+.invite-details summary {
+  cursor: pointer;
+  color: var(--muted);
+  padding: 10px 2px;
+  font-size: 13px;
+}
+.group-tools {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+.group-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.group-heading h2 {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.group-heading .badge {
+  width: max-content;
+  white-space: nowrap;
+}
+.group-tools .icon {
+  width: 36px;
+  height: 36px;
+}
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+.danger-button {
+  background: #934e47;
+  color: white;
+}
+.progress-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 9px;
+  margin: 4px 0 20px;
+}
+.progress-summary > div {
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 6px;
+}
+.progress-summary strong { display: block; font-size: 20px; color: var(--ink); }
+.progress-summary span { font-size: 11px; color: var(--muted); }
+.progress-summary p { grid-column: 1 / -1; font-size: 12px; color: var(--muted); margin: 2px 0; }
 .member {
   display: flex;
   align-items: center;
@@ -810,6 +866,7 @@ progress::-webkit-progress-value {
 .verse {
   display: inline;
 }
+.verse-selectable { -webkit-user-select: text; user-select: text; }
 .verse-missing {
   color: var(--muted);
   font: 13px/2.1 "Noto Sans TC", sans-serif;

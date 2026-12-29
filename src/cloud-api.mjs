@@ -48,6 +48,8 @@ export function createCloudApi({client,url,key,siteUrl,lineEnabled=false}){
   if(path==='/groups'&&verb==='POST'){await rpc('dw_create_group',{p_name:body.name});return {ok:true}}
   if(path==='/groups/join'){await rpc('dw_join_group',{p_code:body.code});return {ok:true}}
   const parsed=new URL(path,'https://placeholder.invalid');const parts=parsed.pathname.split('/').filter(Boolean);
+  if(parts[0]==='groups'&&parts.length===2&&verb==='PUT'){await rpc('dw_rename_group',{p_group:parts[1],p_name:body.name});return {ok:true}}
+  if(parts[0]==='groups'&&parts.length===2&&verb==='DELETE'){await rpc('dw_delete_group',{p_group:parts[1]});return {ok:true}}
   if(parts[0]==='groups'&&parts[2]==='directory')return rpc('dw_directory',{p_group:parts[1],p_query:parsed.searchParams.get('q')??'',p_page:Number(parsed.searchParams.get('page')??1)});
   if(parts[0]==='groups'&&parts[2]==='members'&&verb==='POST'){await rpc('dw_add_member',{p_group:parts[1],p_user:body.userId});return {ok:true}}
   if(parts[0]==='groups'&&parts[2]==='members'&&verb==='PUT'){if(!['active','remove'].includes(body.status))throw Error('狀態不正確');await rpc(body.status==='remove'?'dw_remove_member':'dw_add_member',{p_group:parts[1],p_user:parts[3]});return {ok:true}}

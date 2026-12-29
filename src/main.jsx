@@ -18,8 +18,11 @@ import {
   Copy,
   UserRound,
   ShieldCheck,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 import { dayStatus, weekDates } from "../server/domain.mjs";
+import { memberSummary } from "./progress.mjs";
 import { parseReadingReference, versesForReference } from "./reading.mjs";
 import { api, asset, startLineLogin } from "./api.mjs";
 import "./style.css";
@@ -72,6 +75,7 @@ function App() {
     [bibleManifest, BM] = useState(null),
     [bookTexts, BT] = useState({});
   const [member, MB] = useState(null);
+  const versePress = useRef(null);
   useEffect(() => {
     Promise.all([
       api("/config"),
@@ -160,6 +164,33 @@ function App() {
   }
   const day = plan.find((p) => p.date === date),
     finished = plan.filter((p) => dayStatus(p, checks) === "complete").length;
+  const dayIndex = plan.findIndex((p) => p.date === date);
+  const adjacent = (direction) => {
+    if (!day) return;
+    const nextPart = reader + direction;
+    if (nextPart >= 0 && nextPart < day.references.length) R(nextPart);
+    else {
+      const nextDay = plan[dayIndex + direction];
+      if (!nextDay) return;
+      D(nextDay.date);
+      M(nextDay.date.slice(0, 7));
+      R(direction < 0 ? nextDay.references.length - 1 : 0);
+    }
+  };
+  const copyVerse = async (verse, element) => {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    const text = `${readingBookName} ${verse.verse}${verse.through ? `-${verse.through}` : ""} ${verse.text}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      N("整節經文已複製");
+    } catch {
+      N(document.execCommand("copy") ? "整節經文已複製" : "已選取整節經文，可使用複製");
+    }
+  };
   const readingReference = reader === null ? null : day?.references[reader];
   const readingBookName = readingReference
     ? parseReadingReference(readingReference).bookName
@@ -349,7 +380,22 @@ function App() {
                     <h2>{readingBookName} 第 {section.chapter} 章</h2>
                     <p className="verse-flow">
                       {section.verses.filter((verse) => !verse.mergedInto && !verse.noteAt).map((verse) => (
-                        <span className={verse.text?.trim() ? "verse" : "verse verse-missing"} key={verse.verse}>
+                        <span className={verse.text?.trim() ? "verse verse-selectable" : "verse verse-missing"} key={verse.verse}
+                          onPointerDown={(event) => {
+                            if (!verse.text?.trim() || event.pointerType !== "touch") return;
+                            const element = event.currentTarget;
+                            clearTimeout(versePress.current);
+                            versePress.current = setTimeout(() => copyVerse(verse, element), 550);
+                          }}
+                          onPointerUp={() => clearTimeout(versePress.current)}
+                          onPointerCancel={() => clearTimeout(versePress.current)}
+                          onPointerLeave={() => clearTimeout(versePress.current)}
+                          onContextMenu={(event) => {
+                            if (!verse.text?.trim()) return;
+                            event.preventDefault();
+                            clearTimeout(versePress.current);
+                            copyVerse(verse, event.currentTarget);
+                          }}>
                           <sup>{verse.verse}{verse.through ? `-${verse.through}` : ""}</sup>
                           {verse.text?.trim() ? verse.text : "〔本來源未提供正文〕"}{" "}
                         </span>
@@ -384,10 +430,10 @@ function App() {
           </div>
           <footer className="reader-footer">
             <button
-              disabled={reader === 0}
+              disabled={reader === 0 && dayIndex === 0}
               className="icon"
               aria-label="上一段"
-              onClick={() => R(reader - 1)}
+              onClick={() => adjacent(-1)}
             >
               <ChevronLeft />
             </button>
@@ -415,8 +461,8 @@ function App() {
             <button
               className="icon"
               aria-label="下一段"
-              disabled={reader + 1 >= day.references.length}
-              onClick={() => R(reader + 1)}
+              disabled={reader + 1 >= day.references.length && dayIndex === plan.length - 1}
+              onClick={() => adjacent(1)}
             >
               <ChevronRight />
             </button>
@@ -664,7 +710,7 @@ function App() {
               )}
               {groups.map((g) => (
                 <section className="group" key={g.id}>
-                  <div className="section-title">
+                  <div className="section-title group-heading">
                     <h2>{g.name}</h2>
                     <span className="badge">
                       {g.isLeader
@@ -673,23 +719,23 @@ function App() {
                           ? "等待核准"
                           : "已加入"}
                     </span>
+                    {g.isLeader && (
+                      <div className="group-tools">
+                        <Icon label={`更改 ${g.name} 名稱`} onClick={() => S({ kind: "renameGroup", group: g })}><Pencil size={17} /></Icon>
+                        <Icon label={`刪除 ${g.name}`} onClick={() => S({ kind: "deleteGroup", group: g })}><Trash2 size={17} /></Icon>
+                      </div>
+                    )}
                   </div>
                   {g.isLeader ? (
                     <>
-                      <button
-                        className="invite"
-                        onClick={() =>
-                          act(async () => {
-                            await navigator.clipboard.writeText(g.code);
-                            N("邀請碼已複製");
-                          })
-                        }
-                      >
-                        <span>
-                          邀請碼 <b>{g.code}</b>
-                        </span>
-                        <Copy size={16} />
-                      </button>
+                      <details className="invite-details">
+                        <summary>顯示邀請碼</summary>
+                        <button className="invite" onClick={() => act(async () => {
+                          await navigator.clipboard.writeText(g.code);
+                        }, "邀請碼已複製")}>
+                          <span>邀請碼 <b>{g.code}</b></span><Copy size={16} />
+                        </button>
+                      </details>
                       {!g.members.length && (
                         <p className="muted">
                           從使用者名單直接加入組員，也可以分享邀請碼。
@@ -918,6 +964,35 @@ function App() {
           onAdded={refresh}
         />
       )}
+      {modal?.kind === "renameGroup" && (
+        <Modal title="更改小組名稱" close={() => S(null)}>
+          <form onSubmit={(event) => {
+            event.preventDefault();
+            const name = new FormData(event.currentTarget).get("name");
+            act(async () => {
+              await api(`/groups/${modal.group.id}`, { name }, "PUT");
+              await refresh();
+              S(null);
+            }, "小組名稱已更新");
+          }}>
+            <label>小組名稱<input name="name" defaultValue={modal.group.name} maxLength={60} required autoFocus /></label>
+            <button className="primary full" disabled={busy}>儲存名稱</button>
+          </form>
+        </Modal>
+      )}
+      {modal?.kind === "deleteGroup" && (
+        <Modal title="刪除小組" close={() => S(null)}>
+          <p>確定刪除「{modal.group.name}」？小組與成員關係會移除，邀請碼也會失效；每個人的讀經紀錄會保留。</p>
+          <div className="confirm-actions">
+            <button className="secondary" onClick={() => S(null)}>取消</button>
+            <button className="danger-button" disabled={busy} onClick={() => act(async () => {
+              await api(`/groups/${modal.group.id}`, null, "DELETE");
+              await refresh();
+              S(null);
+            }, "小組已刪除")}>刪除小組</button>
+          </div>
+        </Modal>
+      )}
       {["join", "create"].includes(modal) && (
         <Modal
           title={modal === "join" ? "加入小組" : "建立小組"}
@@ -980,9 +1055,7 @@ function App() {
       )}
       {member && (
         <Modal title={member.person.name + "的閱讀紀錄"} close={() => MB(null)}>
-          <p className="muted">
-            已完成 {counts(member.checks)} 天 · {member.group.name}
-          </p>
+          <MemberProgressSummary plan={plan} checks={member.checks} today={today} joined={member.person.joined} />
           <input
             aria-label="組員進度月份"
             type="month"
@@ -1020,6 +1093,18 @@ function App() {
         </Modal>
       )}
     </div>
+  );
+}
+function MemberProgressSummary({ plan, checks, today, joined }) {
+  const summary = memberSummary(plan, checks, today, joined);
+  return (
+    <section className="progress-summary" aria-label="組員讀經摘要">
+      <div><strong>{summary.completed}</strong><span>已完成天數</span></div>
+      <div><strong>{summary.partial}</strong><span>部分完成</span></div>
+      <div><strong>{summary.recentCompleted}/{summary.recentTotal}</strong><span>最近七個計畫日</span></div>
+      <div><strong>{summary.streak}</strong><span>連續完成天數</span></div>
+      <p>最近勾選：{summary.last ? fmt(summary.last) : "尚無紀錄"} · 已到日期 {summary.eligible} 天</p>
+    </section>
   );
 }
 function Modal({ title, close, children }) {

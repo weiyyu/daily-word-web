@@ -28,6 +28,7 @@ test('cloud schema keeps progress private and limits group access', async () => 
     `);
     await db.exec(await readFile(new URL('../supabase/migrations/001_reading.sql', import.meta.url), 'utf8'));
     await db.exec(await readFile(new URL('../supabase/migrations/002_schedule.sql', import.meta.url), 'utf8'));
+    await db.exec(await readFile(new URL('../supabase/migrations/004_group_management.sql', import.meta.url), 'utf8'));
     const count = await db.query('select count(*)::integer as n from public.dw_reading_days');
     assert.equal(count.rows[0].n, 365);
     const schedule = JSON.parse(await readFile(new URL('../public/plan-2027.json', import.meta.url), 'utf8'));
@@ -51,6 +52,8 @@ test('cloud schema keeps progress private and limits group access', async () => 
     await db.query("select set_config('request.jwt.claim.sub',$1,false)", [leader]);
     await db.query("select public.dw_create_group('恩典小組')");
     const group = (await db.query('select public.dw_my_groups() as result')).rows[0].result[0].id;
+    await db.query("select public.dw_rename_group($1,'更新的小組')", [group]);
+    assert.equal((await db.query('select public.dw_my_groups() as result')).rows[0].result[0].name, '更新的小組');
     const directory = await db.query('select public.dw_directory($1) as result', [group]);
     assert.equal(directory.rows[0].result.users.length, 2);
     assert.deepEqual(Object.keys(directory.rows[0].result.users[0]).sort(), ['avatar', 'id', 'membership', 'name']);
@@ -63,8 +66,15 @@ test('cloud schema keeps progress private and limits group access', async () => 
     await db.query('select public.dw_remove_member($1,$2)', [group, member]);
     await assert.rejects(db.query('select * from public.dw_member_progress($1,$2)', [group, member]));
     await db.query("select set_config('request.jwt.claim.sub',$1,false)", [outsider]);
+    await assert.rejects(db.query("select public.dw_rename_group($1,'越權')", [group]));
+    await assert.rejects(db.query('select public.dw_delete_group($1)', [group]));
     const visible = await db.query('select * from public.dw_checks');
     assert.equal(visible.rows.length, 0);
+    await db.query("select set_config('request.jwt.claim.sub',$1,false)", [leader]);
+    await db.query('select public.dw_delete_group($1)', [group]);
+    assert.equal((await db.query('select public.dw_my_groups() as result')).rows[0].result.length, 0);
+    await db.query("select set_config('request.jwt.claim.sub',$1,false)", [member]);
+    assert.equal((await db.query('select * from public.dw_checks')).rows.length, 1);
   } finally {
     await db.close();
   }
@@ -124,10 +134,14 @@ test('cloud adapter keeps group actions on authenticated RPCs', async () => {
   };
   const api = createCloudApi({ client, url: 'https://newdailyword.supabase.co', key: 'sb_publishable_test', siteUrl: 'https://weiyyu.github.io/daily-word-web/' });
   assert.deepEqual(await api('/groups/a/directory?q=%E4%BB%A5&page=2'), { users: [], total: 0 });
+  await api('/groups/a', { name: '新名稱' }, 'PUT');
+  await api('/groups/a', null, 'DELETE');
   await api('/groups/a/members', { userId: 'member-2' });
   await api('/groups/a/membership', undefined, 'DELETE');
   assert.deepEqual(calls, [
     { name: 'dw_directory', args: { p_group: 'a', p_query: '以', p_page: 2 } },
+    { name: 'dw_rename_group', args: { p_group: 'a', p_name: '新名稱' } },
+    { name: 'dw_delete_group', args: { p_group: 'a' } },
     { name: 'dw_add_member', args: { p_group: 'a', p_user: 'member-2' } },
     { name: 'dw_remove_member', args: { p_group: 'a', p_user: 'member-1' } },
   ]);

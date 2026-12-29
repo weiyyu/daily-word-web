@@ -85,6 +85,10 @@ test("local API sessions, isolation, group approval, idempotent checks and logou
     assert.equal((await call("/checks", null, outsider.cookie)).data.length, 0);
     await call("/groups", { name: "測試小組" }, leader.cookie);
     const group = (await call("/groups", null, leader.cookie)).data[0];
+    assert.equal((await call(`/groups/${group.id}`, { name: "越權" }, member.cookie, "PUT")).status, 403);
+    assert.equal((await call(`/groups/${group.id}`, null, member.cookie, "DELETE")).status, 403);
+    assert.equal((await call(`/groups/${group.id}`, { name: "  新名稱  " }, leader.cookie, "PUT")).status, 200);
+    assert.equal((await call("/groups", null, leader.cookie)).data[0].name, "新名稱");
     await call("/groups/join", { code: group.code }, member.cookie);
     assert.equal(
       (await call(`/groups/${group.id}/progress/${uid}`, null, leader.cookie))
@@ -186,6 +190,9 @@ test("local API sessions, isolation, group approval, idempotent checks and logou
       ).length,
       1,
     );
+    assert.equal((await call(`/groups/${group.id}`, null, leader.cookie, "DELETE")).status, 200);
+    assert.equal((await call("/groups", null, leader.cookie)).data.length, 0);
+    assert.equal((await call("/checks", null, member.cookie)).data.length, 1);
     await call("/logout", {}, member.cookie);
     assert.equal((await call("/checks", null, member.cookie)).status, 401);
   } finally {
