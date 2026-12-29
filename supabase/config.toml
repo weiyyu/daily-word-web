@@ -3,3 +3,6 @@ project_id = "daily-word-web"
 verify_jwt = false
 # Authenticated routes validate user JWT with Supabase Auth getUser in the handler.
 # Password registration is removed. No blanket service-role proxy exists.
+
+[auth.email]
+enabled = false
