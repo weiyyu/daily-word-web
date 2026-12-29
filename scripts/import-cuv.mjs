@@ -15,7 +15,7 @@ assert.deepEqual(records.shift(),header,'CSV columns changed');
 
 const books=new Map();
 const seen=new Set();
-let repairedRows=0,repairedCharacters=0;
+let repairedRows=0,repairedCharacters=0,restoredWashRows=0,restoredWashCharacters=0;
 for(const row of records){
   assert.equal(row.length,9,'A CSV row has an unexpected number of columns');
   const [id,sourceName,ref,version,,text,otherVersion]=row;
@@ -36,7 +36,14 @@ for(const row of records){
     repairedRows++;
     repairedCharacters+=count;
   }
-  assert.ok(!/[A-Za-z\uFFFD]/.test(cleanText),`Unexpected Latin or replacement character: ${ref}`);
+  if(cleanText.includes('*')){
+    assert.equal(sourceSha256,knownCsvSha256,'Unexpected * in a new source; inspect it before importing');
+    const count=(cleanText.match(/\*/g)??[]).length;
+    cleanText=cleanText.replaceAll('*','洗');
+    restoredWashRows++;
+    restoredWashCharacters+=count;
+  }
+  assert.ok(!/[A-Za-z*\uFFFD]/.test(cleanText),`Unexpected Latin or replacement character: ${ref}`);
   const key=`${id}:${chapter}:${verse}`;
   assert.ok(!seen.has(key),`Duplicate verse: ${ref}`);
   seen.add(key);
@@ -49,6 +56,8 @@ assert.equal(books.size,66,'Expected 66 books');
 if(sourceSha256===knownCsvSha256){
   assert.equal(repairedRows,2421,'Known source repair count changed');
   assert.equal(repairedCharacters,2715,'Known source artifact count changed');
+  assert.equal(restoredWashRows,89,'Known source wash-repair row count changed');
+  assert.equal(restoredWashCharacters,104,'Known source wash-repair character count changed');
 }
 
 const target=new URL('../public/bible/cuv/',import.meta.url);
@@ -88,6 +97,6 @@ for(const book of books.values()){
   rows+=bookRows;empty+=bookEmpty;unlisted+=bookUnlisted;
 }
 assert.equal(rows,records.length,'A CSV row was lost');
-const manifest={version:'cuv',sourceSha256,repairs:{removedPFromRows:repairedRows,removedPCharacters:repairedCharacters},rows,empty,unlisted,books:list};
+const manifest={version:'cuv',sourceSha256,repairs:{removedPFromRows:repairedRows,removedPCharacters:repairedCharacters,restoredWashFromRows:restoredWashRows,restoredWashCharacters},rows,empty,unlisted,books:list};
 await writeFile(new URL('manifest.json',target),JSON.stringify(manifest,null,2)+'\n','utf8');
 console.log(JSON.stringify({books:list.length,rows,empty,unlisted,repairs:manifest.repairs,sourceSha256}));

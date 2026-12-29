@@ -3,7 +3,9 @@
   "sourceSha256": "08d9fb6ff9e7bd877e7f26d929a6a22b5c8828cd49578267cdcc5e5b4d8a9d03",
   "repairs": {
     "removedPFromRows": 2421,
-    "removedPCharacters": 2715
+    "removedPCharacters": 2715,
+    "restoredWashFromRows": 89,
+    "restoredWashCharacters": 104
   },
   "rows": 31094,
   "empty": 74,
@@ -367,7 +369,7 @@
       "rows": 1069,
       "empty": 0,
       "unlisted": 2,
-      "sha256": "3fb69e30280cbf6b5072285bbfe868f8cf770cd88984f89ed41933a63c52c8ce"
+      "sha256": "41b941bb10b359f5478d6db4577fb453cce93caccba797e425469e91bcd819fb"
     },
     {
       "id": "Mark",
@@ -376,7 +378,7 @@
       "rows": 676,
       "empty": 0,
       "unlisted": 2,
-      "sha256": "e58594366e2abe35684b779f643f6c03a3cb65481670b14057420cf90f0c6425"
+      "sha256": "b1702179e1f42c06ad8f5b8ffbd05ebe1c51ae19bc6e8a406164db2f986effea"
     },
     {
       "id": "Luke",
@@ -385,7 +387,7 @@
       "rows": 1149,
       "empty": 3,
       "unlisted": 2,
-      "sha256": "a93d5aa26b0df064163d5cb4b8322ab5e168f5d3c45da3ebc578a07378e6ed71"
+      "sha256": "9e2e827c202cc33d7dd17e634b08fab3f844351f1d3f726e48d2fb8293754e8b"
     },
     {
       "id": "John",
@@ -394,7 +396,7 @@
       "rows": 878,
       "empty": 1,
       "unlisted": 1,
-      "sha256": "03c7f33864acf8a863370df07bce273df8e7f122a4b43c91abbdfa3bb2199d05"
+      "sha256": "461b471e28b107602d2be61a4db1093066b05ea0295688a48ec8dd8f2391ed2e"
     },
     {
       "id": "Acts",
@@ -403,7 +405,7 @@
       "rows": 1003,
       "empty": 2,
       "unlisted": 4,
-      "sha256": "9b5b7ba68d552e3bf0f2da19cdbcb3c7d3afe8a62ea54e3adcfd50fe7b1cc65f"
+      "sha256": "e32a5179c4dc28f8713d22a9ee9e201cfc0965478604363f27393391b6df72af"
     },
     {
       "id": "Rom",
@@ -412,7 +414,7 @@
       "rows": 433,
       "empty": 0,
       "unlisted": 0,
-      "sha256": "71c0a332d081b266bb698eb6c2cd33b29f4c1d6180fd43b14338f5c24bc219a8"
+      "sha256": "42c7dd8326a911961c38abb4d6c026b523210ddb3298dd243bfeebdb441dc566"
     },
     {
       "id": "1Cor",
@@ -421,7 +423,7 @@
       "rows": 437,
       "empty": 0,
       "unlisted": 0,
-      "sha256": "3b4104cb5aa196b9e1f90360110f4934dc68983457e6f1c4b2e98a7fef03f5ac"
+      "sha256": "1fee151e6a6a069c16b5b335e73a76b202b14c8f5e751a8e28bd5bdb6a946e16"
     },
     {
       "id": "2Cor",
@@ -439,7 +441,7 @@
       "rows": 149,
       "empty": 0,
       "unlisted": 0,
-      "sha256": "9a8d8005430e5c76255e3cc6dc47f8c14f38feb963a871618d97bc5577fdc6ba"
+      "sha256": "89552fcb6268f646887b3ee884e52a3324af26419c1826b192835999d7ef306b"
     },
     {
       "id": "Eph",
@@ -448,7 +450,7 @@
       "rows": 155,
       "empty": 1,
       "unlisted": 0,
-      "sha256": "c728423f8d1d44e974074f9203fc6e6cac05ecd6ab65e2b1a5fca28371372453"
+      "sha256": "cff0e06900dd0d0bc0c2537e3c6303f7fb64e17fd51185d367423cce48a93880"
     },
     {
       "id": "Phil",
@@ -466,7 +468,7 @@
       "rows": 95,
       "empty": 1,
       "unlisted": 0,
-      "sha256": "2c70479d52fe39e614e883d6cee3cf4d6bf6b14afd0b6255989708467b0ed384"
+      "sha256": "26d6307c76051b5fa6994c3f3c02e94de634de62eedcb1bdd6eeaf40ecdeef03"
     },
     {
       "id": "1Thess",
@@ -511,7 +513,7 @@
       "rows": 46,
       "empty": 0,
       "unlisted": 0,
-      "sha256": "8b480fb3b677c7a055ad26fed9162f55207e41927f95a0f0f73e715229e6c18a"
+      "sha256": "af9515408a45231985a2978b78c6d628d29d952f82bd2bf549b14638b02deb91"
     },
     {
       "id": "Phlm",
@@ -529,7 +531,7 @@
       "rows": 303,
       "empty": 0,
       "unlisted": 0,
-      "sha256": "f710007e6afb4808584d30598084bb8672249d3f1d015b42507e80d52ba045c0"
+      "sha256": "476c8c687d4a6255325ae0d6b6382a455fb3804fff7bac9735101f2b924cbb6a"
     },
     {
       "id": "Jas",
@@ -547,7 +549,7 @@
       "rows": 105,
       "empty": 0,
       "unlisted": 0,
-      "sha256": "a026b196611341d55aff0d211e43a0420e7881fbd7e03c91ab0eaa368fa2e038"
+      "sha256": "fe7ef3d58dfade04a1057de17479569f5cbe86ade285782c725c0281c793dacc"
     },
     {
       "id": "2Pet",

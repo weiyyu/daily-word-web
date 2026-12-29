@@ -14,7 +14,7 @@ test('provided CUV keeps all source rows and identifies source gaps',async()=>{
   assert.equal(manifest.rows,31094);
   assert.equal(manifest.empty,74);
   assert.equal(manifest.unlisted,11);
-  assert.deepEqual(manifest.repairs,{removedPFromRows:2421,removedPCharacters:2715});
+  assert.deepEqual(manifest.repairs,{removedPFromRows:2421,removedPCharacters:2715,restoredWashFromRows:89,restoredWashCharacters:104});
   assert.equal(manifest.books.find(b=>b.id==='Rev').name,'啟示錄');
   let rows=0,empty=0,unlisted=0;
   for(const meta of manifest.books){
@@ -30,7 +30,7 @@ test('provided CUV keeps all source rows and identifies source gaps',async()=>{
         if(verse.missing){assert.equal(verse.text,null);unlisted++}
         else {
           rows++;
-          assert.doesNotMatch(verse.text,/[A-Za-z\uFFFD]/,`${book.name} ${verse.verse}: unexpected source artifact`);
+          assert.doesNotMatch(verse.text,/[A-Za-z*\uFFFD]/,`${book.name} ${verse.verse}: unexpected source artifact`);
           if(!verse.text.trim())empty++;
         }
       }
@@ -40,6 +40,10 @@ test('provided CUV keeps all source rows and identifies source gaps',async()=>{
   const genesis=await json('bible/cuv/Gen.json');
   assert.match(genesis.chapters[2][1].text,/歇了/);
   assert.doesNotMatch(genesis.chapters[2][1].text,/P/);
+  const matthew=await json('bible/cuv/Matt.json');
+  assert.match(matthew.chapters[3][0].text,/施洗的約翰/);
+  const acts=await json('bible/cuv/Acts.json');
+  assert.match(acts.chapters[8][35].text,/我受洗有甚麼妨礙/);
 });
 
 test('all 365 reading days resolve to the correct CUV chapters and verses',async()=>{
