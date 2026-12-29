@@ -33,7 +33,15 @@ export function versesForReference(reference,book){
       const matching=verses.filter(v=>v.verse>=first&&v.verse<=last);
       if(!matching.length)throw Error(`找不到 ${bookName} ${chapter}:${first}-${last}`);
       if(!selected.has(chapter))selected.set(chapter,new Map());
-      for(const verse of matching)selected.get(chapter).set(verse.verse,verse);
+      for(const verse of matching){
+        selected.get(chapter).set(verse.verse,verse);
+        const anchor=verse.mergedInto??verse.noteAt;
+        if(anchor){
+          const anchorVerse=verses.find(item=>item.verse===anchor);
+          if(!anchorVerse)throw Error(`找不到 ${bookName} ${chapter}:${anchor} 的合併起點`);
+          selected.get(chapter).set(anchor,anchorVerse);
+        }
+      }
     }
   }
   return [...selected].sort(([a],[b])=>a-b).map(([chapter,verses])=>({

@@ -1,0 +1,103 @@
+# 經文節號合併核對
+
+核對日期：2026-12-29
+對照：[Bible.com 新標點和合本・神版](https://www.bible.com/zh-TW/versions/46)的章節頁；只核對節號編排，不複製對照經文。
+
+來源合併節 72；對照版亦為共同節號 71，對照版分節 1。
+來源前節註記 11；對照版正文無獨立節號 11。
+來源無正文 1；對照版亦無正文 1。
+
+## 合併節對照
+
+- 創世記 24:30：共同節號（同組起點 GEN.24.29）；[章節](https://www.bible.com/zh-TW/bible/46/GEN.24)
+- 出埃及記 38:15：共同節號（同組起點 EXO.38.14）；[章節](https://www.bible.com/zh-TW/bible/46/EXO.38)
+- 利未記 3:15：共同節號（同組起點 LEV.3.14）；[章節](https://www.bible.com/zh-TW/bible/46/LEV.3)
+- 民數記 1:21：共同節號（同組起點 NUM.1.20）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:23：共同節號（同組起點 NUM.1.22）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:25：共同節號（同組起點 NUM.1.24）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:27：共同節號（同組起點 NUM.1.26）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:29：共同節號（同組起點 NUM.1.28）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:31：共同節號（同組起點 NUM.1.30）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:33：共同節號（同組起點 NUM.1.32）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:35：共同節號（同組起點 NUM.1.34）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:37：共同節號（同組起點 NUM.1.36）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:39：共同節號（同組起點 NUM.1.38）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:41：共同節號（同組起點 NUM.1.40）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:43：共同節號（同組起點 NUM.1.42）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 1:46：共同節號（同組起點 NUM.1.45）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.1)
+- 民數記 4:40：共同節號（同組起點 NUM.4.39）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.4)
+- 民數記 4:44：共同節號（同組起點 NUM.4.43）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.4)
+- 民數記 4:48：共同節號（同組起點 NUM.4.47）；[章節](https://www.bible.com/zh-TW/bible/46/NUM.4)
+- 申命記 4:33：共同節號（同組起點 DEU.4.32）；[章節](https://www.bible.com/zh-TW/bible/46/DEU.4)
+- 申命記 13:13：共同節號（同組起點 DEU.13.12）；[章節](https://www.bible.com/zh-TW/bible/46/DEU.13)
+- 申命記 13:18：共同節號（同組起點 DEU.13.17）；[章節](https://www.bible.com/zh-TW/bible/46/DEU.13)
+- 申命記 15:5：共同節號（同組起點 DEU.15.4）；[章節](https://www.bible.com/zh-TW/bible/46/DEU.15)
+- 申命記 28:14：共同節號（同組起點 DEU.28.13）；[章節](https://www.bible.com/zh-TW/bible/46/DEU.28)
+- 申命記 28:59：共同節號（同組起點 DEU.28.58）；[章節](https://www.bible.com/zh-TW/bible/46/DEU.28)
+- 申命記 29:11：共同節號（同組起點 DEU.29.10）；[章節](https://www.bible.com/zh-TW/bible/46/DEU.29)
+- 申命記 30:10：共同節號（同組起點 DEU.30.9）；[章節](https://www.bible.com/zh-TW/bible/46/DEU.30)
+- 約書亞記 3:11：共同節號（同組起點 JOS.3.10）；[章節](https://www.bible.com/zh-TW/bible/46/JOS.3)
+- 約書亞記 21:10：共同節號（同組起點 JOS.21.9）；[章節](https://www.bible.com/zh-TW/bible/46/JOS.21)
+- 士師記 20:28：共同節號（同組起點 JDG.20.27）；[章節](https://www.bible.com/zh-TW/bible/46/JDG.20)
+- 撒母耳記上 25:31：共同節號（同組起點 1SA.25.30）；[章節](https://www.bible.com/zh-TW/bible/46/1SA.25)
+- 撒母耳記下 3:10：共同節號（同組起點 2SA.3.9）；[章節](https://www.bible.com/zh-TW/bible/46/2SA.3)
+- 歷代志上 4:18：共同節號（同組起點 1CH.4.17）；[章節](https://www.bible.com/zh-TW/bible/46/1CH.4)
+- 歷代志上 16:13：共同節號（同組起點 1CH.16.12）；[章節](https://www.bible.com/zh-TW/bible/46/1CH.16)
+- 歷代志上 16:40：共同節號（同組起點 1CH.16.39）；[章節](https://www.bible.com/zh-TW/bible/46/1CH.16)
+- 歷代志下 30:19：共同節號（同組起點 2CH.30.18）；[章節](https://www.bible.com/zh-TW/bible/46/2CH.30)
+- 尼希米記 12:29：共同節號（同組起點 NEH.12.28）；[章節](https://www.bible.com/zh-TW/bible/46/NEH.12)
+- 以斯帖記 1:14：共同節號（同組起點 EST.1.13）；[章節](https://www.bible.com/zh-TW/bible/46/EST.1)
+- 以斯帖記 8:12：共同節號（同組起點 EST.8.11）；[章節](https://www.bible.com/zh-TW/bible/46/EST.8)
+- 約伯記 10:21：共同節號（同組起點 JOB.10.20）；[章節](https://www.bible.com/zh-TW/bible/46/JOB.10)
+- 約伯記 38:38：共同節號（同組起點 JOB.38.37）；[章節](https://www.bible.com/zh-TW/bible/46/JOB.38)
+- 約伯記 38:40：共同節號（同組起點 JOB.38.39）；[章節](https://www.bible.com/zh-TW/bible/46/JOB.38)
+- 詩篇 8:7：共同節號（同組起點 PSA.8.6）；[章節](https://www.bible.com/zh-TW/bible/46/PSA.8)
+- 詩篇 8:8：共同節號（同組起點 PSA.8.6）；[章節](https://www.bible.com/zh-TW/bible/46/PSA.8)
+- 詩篇 49:9：共同節號（同組起點 PSA.49.8）；[章節](https://www.bible.com/zh-TW/bible/46/PSA.49)
+- 詩篇 63:6：共同節號（同組起點 PSA.63.5）；[章節](https://www.bible.com/zh-TW/bible/46/PSA.63)
+- 詩篇 76:9：共同節號（同組起點 PSA.76.8）；[章節](https://www.bible.com/zh-TW/bible/46/PSA.76)
+- 詩篇 92:3：共同節號（同組起點 PSA.92.2）；[章節](https://www.bible.com/zh-TW/bible/46/PSA.92)
+- 詩篇 105:6：共同節號（同組起點 PSA.105.5）；[章節](https://www.bible.com/zh-TW/bible/46/PSA.105)
+- 詩篇 116:19：共同節號（同組起點 PSA.116.18）；[章節](https://www.bible.com/zh-TW/bible/46/PSA.116)
+- 詩篇 135:2：共同節號（同組起點 PSA.135.1）；[章節](https://www.bible.com/zh-TW/bible/46/PSA.135)
+- 箴言 23:32：共同節號（同組起點 PRO.23.31）；[章節](https://www.bible.com/zh-TW/bible/46/PRO.23)
+- 箴言 26:19：共同節號（同組起點 PRO.26.18）；[章節](https://www.bible.com/zh-TW/bible/46/PRO.26)
+- 傳道書 7:28：共同節號（同組起點 ECC.7.27）；[章節](https://www.bible.com/zh-TW/bible/46/ECC.7)
+- 以賽亞書 4:4：共同節號（同組起點 ISA.4.3）；[章節](https://www.bible.com/zh-TW/bible/46/ISA.4)
+- 以賽亞書 65:7：共同節號（同組起點 ISA.65.6）；[章節](https://www.bible.com/zh-TW/bible/46/ISA.65)
+- 耶利米書 34:9：共同節號（同組起點 JER.34.8）；[章節](https://www.bible.com/zh-TW/bible/46/JER.34)
+- 耶利米書 34:19：共同節號（同組起點 JER.34.18）；[章節](https://www.bible.com/zh-TW/bible/46/JER.34)
+- 耶利米書 43:6：共同節號（同組起點 JER.43.5）；[章節](https://www.bible.com/zh-TW/bible/46/JER.43)
+- 以西結書 16:57：共同節號（同組起點 EZK.16.56）；[章節](https://www.bible.com/zh-TW/bible/46/EZK.16)
+- 以西結書 18:11：共同節號（同組起點 EZK.18.10）；[章節](https://www.bible.com/zh-TW/bible/46/EZK.18)
+- 以西結書 39:27：共同節號（同組起點 EZK.39.26）；[章節](https://www.bible.com/zh-TW/bible/46/EZK.39)
+- 何西阿書 12:5：共同節號（同組起點 HOS.12.4）；[章節](https://www.bible.com/zh-TW/bible/46/HOS.12)
+- 西番雅書 2:2：共同節號（同組起點 ZEP.2.1）；[章節](https://www.bible.com/zh-TW/bible/46/ZEP.2)
+- 路加福音 1:2：共同節號（同組起點 LUK.1.1）；[章節](https://www.bible.com/zh-TW/bible/46/LUK.1)
+- 路加福音 2:35：共同節號（同組起點 LUK.2.34）；[章節](https://www.bible.com/zh-TW/bible/46/LUK.2)
+- 路加福音 21:30：共同節號（同組起點 LUK.21.29）；[章節](https://www.bible.com/zh-TW/bible/46/LUK.21)
+- 使徒行傳 1:25：共同節號（同組起點 ACT.1.24）；[章節](https://www.bible.com/zh-TW/bible/46/ACT.1)
+- 使徒行傳 4:30：共同節號（同組起點 ACT.4.29）；[章節](https://www.bible.com/zh-TW/bible/46/ACT.4)
+- 以弗所書 6:3：共同節號（同組起點 EPH.6.2）；[章節](https://www.bible.com/zh-TW/bible/46/EPH.6)
+- 歌羅西書 2:21：共同節號（同組起點 COL.2.20）；[章節](https://www.bible.com/zh-TW/bible/46/COL.2)
+- 啟示錄 12:18：對照版分節（同組起點 REV.12.18）；[章節](https://www.bible.com/zh-TW/bible/46/REV.12)
+
+## 前節註記對照
+
+- 馬太福音 18:11：前節註記；[章節](https://www.bible.com/zh-TW/bible/46/MAT.18)
+- 馬太福音 23:14：前節註記；[章節](https://www.bible.com/zh-TW/bible/46/MAT.23)
+- 馬可福音 7:16：前節註記；[章節](https://www.bible.com/zh-TW/bible/46/MRK.7)
+- 馬可福音 15:28：前節註記；[章節](https://www.bible.com/zh-TW/bible/46/MRK.15)
+- 路加福音 17:36：前節註記；[章節](https://www.bible.com/zh-TW/bible/46/LUK.17)
+- 路加福音 23:17：前節註記；[章節](https://www.bible.com/zh-TW/bible/46/LUK.23)
+- 約翰福音 5:4：前節註記；[章節](https://www.bible.com/zh-TW/bible/46/JHN.5)
+- 使徒行傳 8:37：前節註記；[章節](https://www.bible.com/zh-TW/bible/46/ACT.8)
+- 使徒行傳 15:34：前節註記；[章節](https://www.bible.com/zh-TW/bible/46/ACT.15)
+- 使徒行傳 24:7：前節註記；[章節](https://www.bible.com/zh-TW/bible/46/ACT.24)
+- 使徒行傳 28:29：前節註記；[章節](https://www.bible.com/zh-TW/bible/46/ACT.28)
+
+## 無正文對照
+
+- 約翰福音 7:53：對照版無正文；[章節](https://www.bible.com/zh-TW/bible/46/JHN.7)
+
+「共同節號」表示對照版章節頁以同一段文字標出多個節號；啟示錄 12:18 在本地來源併入 17 節，對照版則分節。「前節註記」表示來源前節有註腳星號、對照版正文沒有獨立節號。註腳內容未隨使用者來源檔提供，不應猜補。

@@ -75,6 +75,20 @@ test("phone reading, persistent checks, reader, calendar, groups", async ({
   ).toBe(true);
   expect(errors).toEqual([]);
 });
+test("combined verse numbers stay together in the phone reader", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("http://127.0.0.1:5190/");
+  await page.getByRole("button", { name: "體驗組員" }).click();
+  await page.getByRole("button", { name: "進度", exact: true }).click();
+  await page.getByRole("button", { name: "2027/01/19", exact: false }).click();
+  await expect(page.getByRole("heading", { name: "創世記 22-24" })).toBeVisible();
+  await page.getByRole("button", { name: "開始閱讀", exact: true }).click();
+  const merged = page.locator(".verse").filter({ has: page.locator("sup", { hasText: "29-30" }) });
+  await expect(merged).toHaveCount(1);
+  await merged.scrollIntoViewIfNeeded();
+  await expect(page.getByText("〔原檔無獨立文字〕")).toHaveCount(0);
+  await page.screenshot({ path: "qa/phone-merged-verse.png" });
+});
 test("small phone and desktop fit", async ({ page }) => {
   await page.goto("http://127.0.0.1:5190/");
   await page.getByRole("button", { name: "體驗組員" }).click();

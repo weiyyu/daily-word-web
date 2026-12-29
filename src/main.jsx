@@ -169,10 +169,6 @@ function App() {
   const readingSections = readingBookState?.status === "ready"
     ? versesForReference(readingReference, readingBookState.data)
     : [];
-  const missingVerses = readingSections.reduce(
-    (count, section) => count + section.verses.filter((verse) => !verse.text?.trim()).length,
-    0,
-  );
   useEffect(() => {
     if (!readingBook || bookTexts[readingBook.id]) return;
     const id = readingBook.id;
@@ -348,22 +344,23 @@ function App() {
             <h1>{readingReference}</h1>
             {readingBookState?.status === "ready" ? (
               <div className="scripture">
-                {missingVerses > 0 && (
-                  <p className="scripture-warning">
-                    來源檔有 {missingVerses} 節沒有獨立文字，已在原節號標示；可對照手邊的聖經閱讀。
-                  </p>
-                )}
                 {readingSections.map((section) => (
                   <section className="scripture-chapter" key={section.chapter}>
                     <h2>{readingBookName} 第 {section.chapter} 章</h2>
                     <p className="verse-flow">
-                      {section.verses.map((verse) => (
+                      {section.verses.filter((verse) => !verse.mergedInto && !verse.noteAt).map((verse) => (
                         <span className={verse.text?.trim() ? "verse" : "verse verse-missing"} key={verse.verse}>
-                          <sup>{verse.verse}</sup>
-                          {verse.text?.trim() ? verse.text : "〔原檔無獨立文字〕"}{" "}
+                          <sup>{verse.verse}{verse.through ? `-${verse.through}` : ""}</sup>
+                          {verse.text?.trim() ? verse.text : "〔本來源未提供正文〕"}{" "}
                         </span>
                       ))}
                     </p>
+                    {section.verses.some((verse) => verse.noteAt) && (
+                      <p className="scripture-warning">
+                        {section.verses.filter((verse) => verse.noteAt).map((verse) => verse.verse).join("、")}
+                        節在本來源以前節註記標示，註腳文字未附。
+                      </p>
+                    )}
                   </section>
                 ))}
               </div>

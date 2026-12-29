@@ -59,18 +59,20 @@ for(let start=0;start<selected.length;start+=4){
   console.log(`Checked ${results.length}/50`);
 }
 
-const blanks=[];
-const missing=[];
+const combined=[];
+const notes=[];
+const unavailable=[];
 for(const meta of manifest.books){
   const book=JSON.parse(await readFile(new URL(`${meta.id}.json`,root),'utf8'));
-  const blankRefs=[];
-  const missingRefs=[];
+  const combinedRefs=[];
+  const noteRefs=[];
   for(const [chapter,verses] of Object.entries(book.chapters))for(const item of verses){
-    if(item.missing)missingRefs.push(`${chapter}:${item.verse}`);
-    else if(!item.text.trim())blankRefs.push(`${chapter}:${item.verse}`);
+    if(item.noteAt)noteRefs.push(`${chapter}:${item.verse}`);
+    else if(item.mergedInto)combinedRefs.push(`${chapter}:${item.verse}`);
+    else if(item.unavailable)unavailable.push(`${meta.name} ${chapter}:${item.verse}`);
   }
-  if(blankRefs.length)blanks.push(`${meta.name} ${blankRefs.join('、')}`);
-  if(missingRefs.length)missing.push(`${meta.name} ${missingRefs.join('、')}`);
+  if(combinedRefs.length)combined.push(`${meta.name} ${combinedRefs.join('、')}`);
+  if(noteRefs.length)notes.push(`${meta.name} ${noteRefs.join('、')}`);
 }
 const counts=Object.fromEntries(['完全一致','僅標點或空白不同','字詞不同','無法核對'].map(status=>[status,results.filter(result=>result.status===status).length]));
 const report=[
@@ -80,17 +82,19 @@ const report=[
   '- 本地來源：使用者提供的合併.csv，僅匯出和合本；已移除 2,715 個 P 雜訊、還原 104 個被半形星號遮蔽的「洗」字。全形星號註腳記號保留。',
   '- 線上對照：[新標點和合本・神版（Bible.com）](https://www.bible.com/zh-TW/versions/46)。這是不同版次；字詞差異不自動視為錯字。',
   '- 不儲存或重刊對照來源的經文全文；每列提供原始連結與摘要結果。',
-  '- 本地未列出的 11 個節號已另行逐一查詢，對照版都有獨立經節；本報告不以該版經文直接補入原始來源。',
+  '- 原始檔歷代志上 21:31 至 22:19 有一節位移，已在匯入時校正；約翰福音 7:53 沒有正文。',
+  '- 11 個未列節號對應前節的古卷註記，不是獨立正文；來源檔沒有附上註腳文字。',
   `- 抽樣：50 節、50 卷；完全一致 ${counts['完全一致']}，僅標點或空白不同 ${counts['僅標點或空白不同']}，字詞不同 ${counts['字詞不同']}，無法核對 ${counts['無法核對']}。`,
   '',
-  '## 本地空白節（74）','',...blanks.map(value=>`- ${value}`),
-  '', '## 本地未列節號（11）','',...missing.map(value=>`- ${value}`),
+  `## 本地合併節（${manifest.combined}）`,'',...combined.map(value=>`- ${value}`),
+  '', `## 前節註記節號（${manifest.unlisted}）`,'',...notes.map(value=>`- ${value}`),
+  '', `## 無正文（${manifest.unavailable}）`,'',...unavailable.map(value=>`- ${value}`),
   '', '## 50 節抽樣結果','',
   '| # | 經節 | 比對結果 | 第一處字詞差異 | 對照頁 |',
   '|---:|---|---|---|---|',
   ...results.map((result,index)=>`| ${index+1} | ${result.book} ${result.chapter}:${result.verse} | ${result.status} | ${result.firstDifference??''} | [開啟](${result.url}) |`),
   '',
-  '註：僅標點或空白不同的判準是移除標點、符號與空白後逐字相同；8 節字詞不同均只有單一字元差異，可能是異體或版次用字，未自動改寫。空白節多數內容併入相鄰節；未列節號是來源檔沒有該節號，不代表聖經沒有該節。',
+  '註：僅標點或空白不同的判準是移除標點、符號與空白後逐字相同；8 節字詞不同均只有單一字元差異，可能是異體或版次用字，未自動改寫。合併節在閱讀頁以共同節號呈現；古卷註記不猜補。',
 ];
 await writeFile(new URL('../qa/cuv-audit-50.md',import.meta.url),report.join('\n')+'\n','utf8');
 console.log(JSON.stringify(counts));
