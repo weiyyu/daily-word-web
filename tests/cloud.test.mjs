@@ -25,10 +25,21 @@ test('cloud schema keeps progress private and limits group access', async () => 
         select nullif(current_setting('request.jwt.claim.sub', true),'')::uuid
       $$;
       create table storage.buckets(id text primary key,name text,public boolean,file_size_limit integer,allowed_mime_types text[]);
+      create table storage.objects(id integer generated always as identity primary key,bucket_id text,name text);
+      alter table storage.objects enable row level security;
+      grant usage on schema storage to anon,authenticated;
+      grant select on storage.objects to anon,authenticated;
     `);
     await db.exec(await readFile(new URL('../supabase/migrations/001_reading.sql', import.meta.url), 'utf8'));
     await db.exec(await readFile(new URL('../supabase/migrations/002_schedule.sql', import.meta.url), 'utf8'));
     await db.exec(await readFile(new URL('../supabase/migrations/004_group_management.sql', import.meta.url), 'utf8'));
+    await db.exec(await readFile(new URL('../supabase/migrations/005_private_bible.sql', import.meta.url), 'utf8'));
+    await db.exec("insert into storage.objects(bucket_id,name) values('dw-bible-texts','cuv/Gen.json')");
+    await db.exec('set role anon');
+    assert.equal((await db.query('select * from storage.objects')).rows.length, 0);
+    await db.exec('set role authenticated');
+    assert.equal((await db.query('select * from storage.objects')).rows.length, 1);
+    await db.exec('reset role');
     const count = await db.query('select count(*)::integer as n from public.dw_reading_days');
     assert.equal(count.rows[0].n, 365);
     const schedule = JSON.parse(await readFile(new URL('../public/plan-2027.json', import.meta.url), 'utf8'));
@@ -145,6 +156,33 @@ test('cloud adapter keeps group actions on authenticated RPCs', async () => {
     { name: 'dw_add_member', args: { p_group: 'a', p_user: 'member-2' } },
     { name: 'dw_remove_member', args: { p_group: 'a', p_user: 'member-1' } },
   ]);
+});
+
+test('Bible files require a signed-in user and use private Storage', async () => {
+  const paths=[];
+  let signedIn=false;
+  const client={
+    auth:{
+      getSession:async()=>({data:{session:signedIn?{access_token:'member-token'}:null},error:null}),
+      getUser:async()=>({data:{user:{id:'member-1'}},error:null}),
+    },
+    from:()=>({select:()=>({eq:()=>({single:async()=>({data:{id:'member-1'},error:null})})})}),
+    storage:{from:bucket=>{
+      assert.equal(bucket,'dw-bible-texts');
+      return {download:async path=>{
+        paths.push(path);
+        return {data:new Blob([JSON.stringify(path.endsWith('manifest.json')?{books:[]}:{id:'Gen'})]),error:null};
+      }};
+    }},
+  };
+  const api=createCloudApi({client,url:'https://newdailyword.supabase.co',key:'sb_publishable_test',siteUrl:'https://example.com/'});
+  await assert.rejects(api('/bible/manifest'),/請先登入/);
+  assert.deepEqual(paths,[]);
+  signedIn=true;
+  assert.deepEqual(await api('/bible/manifest'),{books:[]});
+  assert.deepEqual(await api('/bible/books/Gen'),{id:'Gen'});
+  await assert.rejects(api('/bible/books/../secret'),/書卷編號不正確/);
+  assert.deepEqual(paths,['cuv/manifest.json','cuv/Gen.json']);
 });
 
 test('LINE cloud login uses the manual OAuth2 provider', async () => {

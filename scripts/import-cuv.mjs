@@ -72,7 +72,7 @@ if(sourceSha256===knownCsvSha256){
   assert.equal(removedChroniclesEmptyPlaceholder,1,'Known source Chronicles placeholder count changed');
 }
 
-const target=new URL('../public/bible/cuv/',import.meta.url);
+const target=new URL('../data/bible/cuv/',import.meta.url);
 await mkdir(target,{recursive:true});
 const list=[];
 let rows=0,empty=0,unlisted=0,combined=0,unavailable=0;

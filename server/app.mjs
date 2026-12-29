@@ -123,6 +123,15 @@ export function createApp(options = {}) {
   });
   const auth = (req, res, next) =>
     req.user ? next() : res.status(401).json({ error: "請先登入" });
+  app.get("/api/bible/manifest", auth, (req, res) =>
+    res.sendFile(resolve(root, "data/bible/cuv/manifest.json")),
+  );
+  app.get("/api/bible/books/:id", auth, (req, res) => {
+    const manifest = JSON.parse(readFileSync(resolve(root, "data/bible/cuv/manifest.json"), "utf8"));
+    if (!manifest.books.some((book) => book.id === req.params.id))
+      return res.status(404).json({ error: "找不到書卷" });
+    return res.sendFile(resolve(root, "data/bible/cuv", `${req.params.id}.json`));
+  });
   const limiter = rateLimit({
     windowMs: 15 * 60000,
     limit: 30,

@@ -31,10 +31,22 @@ export function createCloudApi({client,url,key,siteUrl,lineEnabled=false}){
   const user=await current();if(!user)throw Error('請先登入');
   const rows=[];for(let offset=0;;offset+=500){const batch=unwrap(await client.from('dw_checks').select('date,part,completed_at').eq('user_id',user.id).order('date').order('part').range(offset,offset+499));rows.push(...batch);if(batch.length<500)break}return rows;
  }
+ async function readBible(filename){
+  const user=await current();if(!user)throw Error('請先登入');
+  const result=await client.storage.from('dw-bible-texts').download(`cuv/${filename}`);
+  if(result.error)throw Error('經文載入失敗，請稍後重試');
+  return JSON.parse(await result.data.text());
+ }
  return async function cloudApi(path,body,method){
   const verb=method??(body?'POST':'GET');
   if(path==='/config')return {demo:false,lineEnabled,today:taipeiDay(),cloud:true};
   if(path==='/me')return {user:await current()};
+  if(path==='/bible/manifest')return readBible('manifest.json');
+  if(path.startsWith('/bible/books/')){
+   const id=path.slice('/bible/books/'.length);
+   if(!/^[A-Za-z0-9]{2,8}$/.test(id))throw Error('書卷編號不正確');
+   return readBible(`${id}.json`);
+  }
   if(path==='/demo')throw Error('正式站不提供示範身份');
   if(path==='/logout'){unwrap(await client.auth.signOut());return {ok:true}}
   if(path==='/line/start'){

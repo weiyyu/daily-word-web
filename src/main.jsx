@@ -81,16 +81,11 @@ function App() {
       api("/config"),
       api("/me"),
       fetch(asset("plan-2027.json")).then((r) => r.json()),
-      fetch(asset("bible/cuv/manifest.json")).then((r) => {
-        if (!r.ok) throw Error("經文目錄載入失敗");
-        return r.json();
-      }),
     ])
-      .then(([c, m, p, manifest]) => {
+      .then(([c, m, p]) => {
         C(c);
         U(m.user);
         P(p);
-        BM(manifest);
         const day =
           c.today < "2027-01-01"
             ? "2027-01-01"
@@ -103,6 +98,22 @@ function App() {
       .catch((e) => E(e.message))
       .finally(() => L(true));
   }, []);
+  useEffect(() => {
+    if (!user) {
+      BM(null);
+      BT({});
+      return;
+    }
+    let active = true;
+    api("/bible/manifest")
+      .then((manifest) => {
+        if (active) BM(manifest);
+      })
+      .catch((e) => {
+        if (active) E(e.message);
+      });
+    return () => { active = false; };
+  }, [user?.id]);
   async function refresh() {
     const [m, k, g] = await Promise.all([
       api("/me"),
@@ -204,11 +215,7 @@ function App() {
     if (!readingBook || bookTexts[readingBook.id]) return;
     const id = readingBook.id;
     BT((current) => ({ ...current, [id]: { status: "loading" } }));
-    fetch(asset(`bible/cuv/${id}.json`))
-      .then((response) => {
-        if (!response.ok) throw Error("經文載入失敗");
-        return response.json();
-      })
+    api(`/bible/books/${id}`)
       .then((data) => {
         if (data.id !== id || data.name !== readingBook.name) throw Error("經文資料與書卷不符");
         BT((current) => ({ ...current, [id]: { status: "ready", data } }));

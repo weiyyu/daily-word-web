@@ -39,6 +39,8 @@ test("local API sessions, isolation, group approval, idempotent checks and logou
   };
   try {
     assert.equal((await call("/checks")).status, 401);
+    assert.equal((await call("/bible/manifest")).status, 401);
+    assert.equal((await call("/bible/books/Gen")).status, 401);
     assert.equal((await call("/demo", { role: "leader" })).status, 404);
     assert.equal((await call("/register", { username: "removed" })).status, 404);
     assert.equal((await call("/login", { username: "removed" })).status, 404);

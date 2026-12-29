@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "node --env-file-if-exists=.env server/dev.mjs",
-    "build": "vite build",
-    "build:pages": "vite build --base=/daily-word-web/",
+    "build": "node scripts/check-no-public-bible.mjs && vite build",
+    "build:pages": "node scripts/check-no-public-bible.mjs && vite build --base=/daily-word-web/",
     "import:cuv": "node scripts/import-cuv.mjs",
     "start": "node server/index.mjs",
     "test": "node --test tests/*.test.mjs",

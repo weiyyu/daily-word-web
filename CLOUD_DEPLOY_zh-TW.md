@@ -12,7 +12,7 @@
 4. 在 Supabase Edge Functions 部署 `reading-auth`，設定 `ALLOWED_ORIGINS=https://weiyyu.github.io` 和一組高強度、只由管理者持有的 `LEADER_SETUP_CODE`。Edge Functions 可從專案環境取得 `SUPABASE_URL` 及 `SUPABASE_SERVICE_ROLE_KEY`；若採專用 `READING_SECRET_KEY`，只放 Edge Function Secret。不要放進 GitHub。函式會自行驗證使用者 JWT；帳密註冊端點已移除。
 5. GitHub repo `weiyyu/daily-word-web` 的 Settings → Secrets and variables → Actions → **Variables**，新增 `DW_SUPABASE_URL`、`DW_SUPABASE_PUBLISHABLE_KEY`，先把 `DW_LINE_ENABLED` 設 `false`。這裡不可存放任何 secret/service-role key。Actions 部署會先核對新專案網址，再執行測試與 `npm run build:pages`。
 6. Repo Settings → Pages → Source 選 **GitHub Actions**。推送 main 後，網址為 `https://weiyyu.github.io/daily-word-web/`。沒有新專案設定時，部署工作會失敗而不會公開一個誤接舊庫的網站。
-7. 和合本經文由使用者提供的 CSV 產生在 `public/bible/cuv/`，隨 GitHub Pages 發布；不使用舊的 `dw-bible-texts` Storage 路徑，也不發布新普及譯本。更新來源後先執行 `npm run import:cuv -- <CSV路徑>` 與 `npm test`，確認合併節與註記稽核報告，再發布。
+7. 和合本經文由使用者提供的 CSV 產生在忽略目錄 `data/bible/cuv/`，不隨 GitHub Pages 發布；使用 Supabase 私人 `dw-bible-texts/cuv/`。執行 `005_private_bible.sql` 後只有已登入者可讀。更新來源後先執行 `npm run import:cuv -- <CSV路徑>` 與 `npm test`，確認合併節與註記稽核報告，再用 `npx supabase storage cp --experimental --remote=qqxpycasicgxjybqwbjt --recursive --yes data/bible/cuv ss:///dw-bible-texts/cuv` 上傳並核對雜湊。`npm run build:pages` 會阻擋任何誤放回 `public/bible/cuv/` 的檔案。舊 Git 提交與第三方快取不會因新版本移除檔案而自動消失。
 8. 再按 [LINE_SETUP_zh-TW.md](LINE_SETUP_zh-TW.md) 設定 LINE。LINE Channel Secret 只填在 Supabase Auth Custom Provider，不要填在此 repo。
 
 ## 上線前驗收
