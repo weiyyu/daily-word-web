@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
-import { validateCloudConfig, accountEmail, createCloudApi } from '../src/cloud-api.mjs';
+import { validateCloudConfig, createCloudApi } from '../src/cloud-api.mjs';
 import { createAuthHandler } from '../supabase/functions/reading-auth/handler.mjs';
 
 test('only the independent public Supabase key may reach the browser', () => {
@@ -12,7 +12,6 @@ test('only the independent public Supabase key may reach the browser', () => {
   const service = `eyJ.${Buffer.from(JSON.stringify({ role: 'service_role' })).toString('base64url')}.sig`;
   assert.throws(() => validateCloudConfig('https://newproject.supabase.co', service));
   assert.equal(validateCloudConfig('https://newproject.supabase.co', 'sb_publishable_test').url, 'https://newproject.supabase.co');
-  assert.equal(accountEmail('Peter_01'), 'peter_01@weiyyu.github.io');
 });
 
 test('cloud schema keeps progress private and limits group access', async () => {
@@ -71,7 +70,7 @@ test('cloud schema keeps progress private and limits group access', async () => 
   }
 });
 
-test('Edge registration rejects an invalid source and missing authorization', async () => {
+test('Edge function rejects the old project', async () => {
   const handler = createAuthHandler({
     env: { SUPABASE_URL: 'https://krwbizpvcefqugmyapsy.supabase.co', ALLOWED_ORIGINS: 'https://weiyyu.github.io' },
     makeClient: () => { throw Error('must not connect'); },
@@ -80,7 +79,7 @@ test('Edge registration rejects an invalid source and missing authorization', as
   assert.equal(blocked.status, 503);
 });
 
-test('Edge registration and leader routes validate origin, identity and rate limits', async () => {
+test('Edge password routes are removed and leader route validates origin, identity and rate limits', async () => {
   let created = 0;
   let allowed = true;
   const calls = [];
@@ -100,16 +99,14 @@ test('Edge registration and leader routes validate origin, identity and rate lim
     method: 'POST', headers: { origin: 'https://weiyyu.github.io', ...headers }, body: JSON.stringify(body),
   });
   assert.equal((await handle(request('register', { username: 'gooduser', password: 'long-password-123', name: '以恩' }, { origin: 'https://attacker.example' }))).status, 403);
-  assert.equal((await handle(request('register', { username: 'bad', password: 'long-password-123', name: '以恩' }))).status, 400);
-  assert.equal((await handle(request('register', { username: 'gooduser', password: 'long-password-123', name: '以恩', leaderCode: 'wrong' }))).status, 403);
+  assert.equal((await handle(request('register', { username: 'gooduser' }))).status, 404);
+  assert.equal((await handle(request('login', { username: 'gooduser' }))).status, 404);
   assert.equal(created, 0);
-  assert.equal((await handle(request('register', { username: 'gooduser', password: 'long-password-123', name: '以恩' }))).status, 200);
-  assert.equal(created, 1);
   assert.equal((await handle(request('leader', { code: 'private-code' }))).status, 401);
   assert.equal((await handle(request('leader', { code: 'private-code' }, { Authorization: 'Bearer valid' }))).status, 200);
   allowed = false;
   assert.equal((await handle(request('leader', { code: 'private-code' }, { Authorization: 'Bearer valid' }))).status, 429);
-  assert.ok(calls.length >= 8);
+  assert.equal(calls.length, 4);
 });
 
 test('cloud adapter keeps group actions on authenticated RPCs', async () => {
@@ -143,4 +140,6 @@ test('LINE cloud login uses the manual OAuth2 provider', async () => {
   const api = createCloudApi({ client, url: 'https://newdailyword.supabase.co', key: 'sb_publishable_test', siteUrl, lineEnabled: true });
   assert.deepEqual(await api('/line/start'), { ok: true });
   assert.deepEqual(request, { provider: 'custom:line-web', options: { redirectTo: siteUrl, scopes: 'openid profile' } });
+  await assert.rejects(api('/register', { username: 'removed' }), /找不到此功能/);
+  await assert.rejects(api('/login', { username: 'removed' }), /找不到此功能/);
 });

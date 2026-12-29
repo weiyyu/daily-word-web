@@ -213,8 +213,10 @@ function App() {
       <div className="welcome">
         <header>
           <img src={asset("icon.png")} alt="" />
-          <b>日同行</b>
-          <span>DAILY WORD</span>
+          <div className="welcome-brand-copy">
+            <b>讀經計畫</b>
+            <span>只是你們要行道，不要單單聽道，自己欺哄自己。 <strong>雅各書 1:22</strong></span>
+          </div>
         </header>
         <main>
           <img
@@ -222,13 +224,9 @@ function App() {
             src={asset("reading.jpg")}
             alt="攤開的書本與晨光"
           />
-          <span className="eyebrow">2027 · 一年讀完整本聖經</span>
-          <h1>
-            每天一點，
-            <br />
-            一起走進話語。
-          </h1>
-          <p>從今天的閱讀開始，讓每一天都有同行。</p>
+          <span className="eyebrow">2027 · 照歷史讀完整本聖經</span>
+          <h1>人活著，不是單靠食物，更要靠耶和華口裡所出的一切話。</h1>
+          <p>願聖靈與你同行，將一切奧秘啟示你</p>
           {error && (
             <p className="error" role="alert">
               {error}
@@ -245,9 +243,6 @@ function App() {
             登入後，名字與頭像會顯示在小組長名單；小組長可直接加入組員並查看其讀經進度。
           </p>
           {!config?.lineEnabled && <small>LINE 登入尚待管理者設定</small>}
-          <button className="secondary full" onClick={() => S("login")}>
-            帳號登入 / 註冊
-          </button>
           {config?.demo && (
             <div className="demo-options">
               <span>本機體驗 · 虛構小組</span>
@@ -260,16 +255,6 @@ function App() {
             </div>
           )}
         </main>
-        {modal === "login" && (
-          <Login
-            onClose={() => S(null)}
-            onSubmit={async (data, register) => {
-              await api(register ? "/register" : "/login", data);
-              await refresh();
-              S(null);
-            }}
-          />
-        )}
       </div>
     );
   return (
@@ -285,7 +270,7 @@ function App() {
           }}
         >
           <img src={asset("icon.png")} alt="" />
-          日同行
+          讀經計畫
         </a>
         <button
           className="profile"
@@ -1227,94 +1212,6 @@ function Calendar({ plan, checks, month, selected, onSelect }) {
         ))}
       </div>
     </div>
-  );
-}
-function Login({ onClose, onSubmit }) {
-  const [register, R] = useState(false),
-    [error, E] = useState(""),
-    [busy, B] = useState(false);
-  return (
-    <Modal title={register ? "開始同行" : "歡迎回來"} close={onClose}>
-      <form
-        onSubmit={async (e) => {
-          e.preventDefault();
-          B(true);
-          try {
-            await onSubmit(
-              Object.fromEntries(new FormData(e.currentTarget)),
-              register,
-            );
-          } catch (e) {
-            E(e.message);
-          } finally {
-            B(false);
-          }
-        }}
-      >
-        {register && (
-          <label>
-            顯示名字
-            <input name="name" required maxLength={60} autoComplete="name" />
-          </label>
-        )}
-        <label>
-          帳號
-          <input
-            name="username"
-            required
-            pattern="[a-zA-Z0-9_]{4,32}"
-            minLength={4}
-            maxLength={32}
-            autoComplete="username"
-            placeholder="英文字母、數字或底線"
-          />
-        </label>
-        <label>
-          密碼
-          <input
-            name="password"
-            type="password"
-            minLength={register ? 10 : 1}
-            maxLength={128}
-            autoComplete={register ? "new-password" : "current-password"}
-            required
-            placeholder={register ? "至少 10 個字元" : ""}
-          />
-        </label>
-        {register && (
-          <details>
-            <summary>我是小組長</summary>
-            <label>
-              管理者提供的授權碼
-              <input name="leaderCode" type="password" autoComplete="off" />
-            </label>
-          </details>
-        )}
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
-        <button className="primary full" disabled={busy}>
-          {busy ? "處理中…" : register ? "建立帳號" : "登入"}
-        </button>
-        {register && (
-          <p className="muted">
-            使用此服務，你的名字與頭像會出現在小組長名單。小組長可直接將你加入小組並查看讀經完成進度；密碼不會公開。
-          </p>
-        )}
-        <button
-          type="button"
-          className="text-button full"
-          onClick={() => {
-            R(!register);
-            E("");
-          }}
-        >
-          {register ? "已有帳號？登入" : "第一次來？建立帳號"}
-        </button>
-      </form>
-    </Modal>
   );
 }
 createRoot(document.getElementById("root")).render(<App />);

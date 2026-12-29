@@ -4,8 +4,6 @@ import { rateLimit } from "express-rate-limit";
 import { DatabaseSync } from "node:sqlite";
 import {
   randomBytes,
-  scryptSync,
-  timingSafeEqual,
   createHash,
 } from "node:crypto";
 import { readFileSync, mkdirSync, existsSync } from "node:fs";
@@ -150,67 +148,6 @@ export function createApp(options = {}) {
     session(res, req.body.role === "leader" ? "demo-leader" : "demo-member");
     res.json({ ok: true });
   });
-  app.post("/api/register", limiter, (req, res) => {
-    const { name, username, password, leaderCode } = req.body;
-    if (
-      typeof name !== "string" ||
-      !name.trim() ||
-      name.length > 60 ||
-      typeof username !== "string" ||
-      !/^[a-zA-Z0-9_]{4,32}$/.test(username) ||
-      typeof password !== "string" ||
-      password.length < 10 ||
-      password.length > 128
-    )
-      throw fail(400, "請填寫姓名、4–32 字元英數帳號及至少 10 字元密碼");
-    if (
-      db
-        .prepare("SELECT id FROM users WHERE username=?")
-        .get(username.toLowerCase())
-    )
-      throw fail(409, "帳號已使用，請改用其他帳號或登入");
-    let role = "member";
-    if (leaderCode) {
-      if (
-        !process.env.LEADER_SETUP_CODE ||
-        hash(String(leaderCode)) !== hash(process.env.LEADER_SETUP_CODE)
-      )
-        throw fail(403, "小組長授權碼不正確");
-      role = "leader";
-    }
-    const salt = id(),
-      uid = id();
-    db.prepare(
-      "INSERT INTO users(id,username,name,password,role,joined) VALUES(?,?,?,?,?,?)",
-    ).run(
-      uid,
-      username.toLowerCase(),
-      name.trim(),
-      salt + ":" + scryptSync(password, salt, 64).toString("hex"),
-      role,
-      taipeiDay(),
-    );
-    session(res, uid);
-    res.json({ ok: true });
-  });
-  app.post("/api/login", limiter, (req, res) => {
-    const { username, password } = req.body;
-    if (
-      typeof username !== "string" ||
-      typeof password !== "string" ||
-      password.length > 128
-    )
-      throw fail(400, "請填寫帳號與密碼");
-    const u = db
-      .prepare("SELECT * FROM users WHERE username=?")
-      .get(username.toLowerCase());
-    const [salt, digest] = (u?.password ?? "dummy:").split(":");
-    const input = scryptSync(password, salt, 64);
-    if (!digest || !timingSafeEqual(input, Buffer.from(digest, "hex")))
-      throw fail(401, "帳號或密碼不正確");
-    session(res, u.id);
-    res.json({ ok: true });
-  });
   app.post("/api/logout", (req, res) => {
     if (req.token)
       db.prepare("DELETE FROM sessions WHERE token=?").run(hash(req.token));
@@ -223,7 +160,7 @@ export function createApp(options = {}) {
       !process.env.LINE_CHANNEL_SECRET ||
       !process.env.LINE_CALLBACK_URL
     )
-      throw fail(503, "LINE 尚未設定，請使用帳號登入或本機體驗");
+      throw fail(503, "LINE 尚未設定，請稍後再試或使用本機體驗");
     const state = id(),
       nonce = id();
     db.prepare("DELETE FROM oauth WHERE expires<?").run(Date.now());

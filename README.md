@@ -1,4 +1,4 @@
-# 日同行 / Daily Word
+# 讀經計畫
 
 Independent phone-first reading-plan app. This project does not connect to or modify Android BibleMemory or prayer-care-web / Supabase.
 
@@ -12,7 +12,7 @@ The cloud backend uses the independent `qqxpycasicgxjybqwbjt` Supabase project. 
 
 Node.js >=24 is required (built-in SQLite). `npm install`, then `npm run dev`.
 Open http://127.0.0.1:5190. API runs on 127.0.0.1:5191.
-Local demo uses a separate `data/demo.sqlite` with fictional users, a fictional group and a clearly labelled preview date of 2027-01-07. Member and leader experience buttons are disabled in production. Do not enter real passwords/private information in the demo.
+Local demo uses a separate `data/demo.sqlite` with fictional users, a fictional group and a clearly labelled preview date of 2027-01-07. Member and leader experience buttons are disabled in production. Production sign-in is LINE only; the demo does not accept real account credentials.
 
 Legacy self-hosted Node option only: `npm run build`, set environment variables from `.env.example`, then `node --env-file=.env server/index.mjs`. This is separate from GitHub Pages + Supabase. SQLite and its WAL/SHM are under `data/`; never put this directory in Git or the public folder.
 
@@ -20,9 +20,9 @@ Legacy self-hosted Node option only: `npm run build`, set environment variables 
 
 - Validated 365-day 2027 schedule copied from the independently checked PDF transcription.
 - Daily passage checks, cancellation, date selection/backfill, monthly calendar, weekly/year progress.
-- Actual server-side SQLite persistence, unique account name + display name + password registration, password hashing and HTTP-only sessions. Same display name is allowed; username is unique.
+- Actual server-side SQLite persistence and HTTP-only sessions in the local self-hosted option. Public cloud sign-in uses LINE only; password registration and login endpoints have been removed without deleting legacy records.
 - LINE authorization-code callback and server verification via the official LINE ID-token verification endpoint, state/nonce validation, expiring one-time login state. Never authenticate using a client-supplied name or LINE user ID.
-- Group creation requires leader role. Role is granted via private admin setup code, not a self-selected role. Leaders can browse a paginated name/avatar directory and directly add registered users, granting progress visibility immediately. Invite-code self-application and leader approval remain an optional alternative. Only that group's leader sees active members' progress. Removal/exit revokes access without deleting personal progress; leaders can add the person again. Inform all users of this policy before registration/LINE login.
+- Group creation requires leader role. Role is granted via private admin setup code, not a self-selected role. Leaders can browse a paginated name/avatar directory and directly add registered users, granting progress visibility immediately. Invite-code self-application and leader approval remain an optional alternative. Only that group's leader sees active members' progress. Removal/exit revokes access without deleting personal progress; leaders can add the person again. Inform all users of this policy before LINE login.
 - CUV / NLT translation selector, font size and dark mode; missing content explicitly labelled, no invented Bible text.
 
 ## LINE setup (中文)
@@ -45,6 +45,6 @@ Legacy self-hosted Node option only: `npm run build`, set environment variables 
 `npm test` verifies date boundaries, auth, group consent/approval, cross-account access denial, role escalation denial, idempotent completion, member exit and session revocation.
 `npm run build` builds the frontend; `npm run test:ui` tests responsive UI against the running local demo.
 
-The V1 site is deployed on GitHub Pages. Cloud SQL/RLS and account-password sign-in were tested against the independent Supabase project; LINE login must be retested after the manual OAuth2 provider is enabled. Before inviting real users, add password recovery (username-only accounts have no real email), privacy/terms pages, backups with a restore drill, and account deletion/export. The older prayer-care backup does not cover this project. Node SQLite currently emits an experimental-feature notice.
+The V1 site is deployed on GitHub Pages. Cloud SQL/RLS and LINE first/repeat login were tested against the independent Supabase project. Before inviting real users, publish the LINE Login channel, add privacy/terms pages, backups with a restore drill, and account deletion/export. The older prayer-care backup does not cover this project. Node SQLite currently emits an experimental-feature notice.
 
 Photo asset: https://images.unsplash.com/photo-1504052434569-70ad5836ab65 (downloaded copy at public/reading.jpg). Temporary app icon copied independently from prayer-care-web; no runtime reference to that project. No YouVersion logos, content or code are used. Design references reading-plan concepts, not an official affiliation.

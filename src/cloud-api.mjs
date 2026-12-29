@@ -2,9 +2,9 @@ import {taipeiDay} from '../server/domain.mjs'
 export const OLD_PROJECT='krwbizpvcefqugmyapsy'
 export function validateCloudConfig(url,key){
  if(!url&&!key)return null;
- if(!url||!key)throw Error('缺少日同行 Supabase URL 或 publishable key');
+ if(!url||!key)throw Error('缺少讀經計畫 Supabase URL 或 publishable key');
  const parsed=new URL(url);
- if(parsed.protocol!=='https:'||!parsed.hostname.endsWith('.supabase.co')||parsed.hostname.split('.')[0]===OLD_PROJECT)throw Error('請使用日同行獨立 Supabase 專案，不能連接禱告祭壇');
+ if(parsed.protocol!=='https:'||!parsed.hostname.endsWith('.supabase.co')||parsed.hostname.split('.')[0]===OLD_PROJECT)throw Error('請使用讀經計畫獨立 Supabase 專案，不能連接禱告祭壇');
  if(!key.startsWith('sb_publishable_')){
   if(!key.startsWith('eyJ'))throw Error('前端只能使用 publishable／anon key，不可使用 secret key');
   try {
@@ -14,7 +14,6 @@ export function validateCloudConfig(url,key){
  }
  return {url:parsed.origin,key};
 }
-export const accountEmail=username=>`${username.toLowerCase()}@weiyyu.github.io`;
 export function createCloudApi({client,url,key,siteUrl,lineEnabled=false}){
  const unwrap=result=>{if(result.error)throw Error(result.error.message||'雲端操作失敗');return result.data};
  const rpc=async(name,args)=>unwrap(await client.rpc(name,args));
@@ -37,14 +36,6 @@ export function createCloudApi({client,url,key,siteUrl,lineEnabled=false}){
   if(path==='/config')return {demo:false,lineEnabled,today:taipeiDay(),cloud:true};
   if(path==='/me')return {user:await current()};
   if(path==='/demo')throw Error('正式站不提供示範身份');
-  if(path==='/register'){
-   await edge('register',body);
-   unwrap(await client.auth.signInWithPassword({email:accountEmail(body.username),password:body.password}));return {ok:true};
-  }
-  if(path==='/login'){
-   if(typeof body?.username!=='string'||!/^[A-Za-z0-9_]{4,32}$/.test(body.username))throw Error('帳號或密碼不正確');
-   const result=await client.auth.signInWithPassword({email:accountEmail(body.username),password:body.password});if(result.error)throw Error('帳號或密碼不正確');return {ok:true};
-  }
   if(path==='/logout'){unwrap(await client.auth.signOut());return {ok:true}}
   if(path==='/line/start'){
    if(!lineEnabled)throw Error('LINE 登入尚未設定');

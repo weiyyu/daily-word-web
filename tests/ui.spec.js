@@ -1,4 +1,14 @@
 import { test, expect } from "@playwright/test";
+test("welcome copy and LINE-only sign-in fit on a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("http://127.0.0.1:5190/");
+  await expect(page.getByRole("heading", { name: "人活著，不是單靠食物，更要靠耶和華口裡所出的一切話。" })).toBeVisible();
+  await expect(page.getByText("只是你們要行道，不要單單聽道，自己欺哄自己。")).toBeVisible();
+  await expect(page.getByRole("button", { name: "帳號登入 / 註冊" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "使用 LINE 繼續" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "qa/phone-welcome.png", fullPage: true });
+});
 test("phone reading, persistent checks, reader, calendar, groups", async ({
   page,
 }) => {

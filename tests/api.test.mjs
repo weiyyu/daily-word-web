@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { createApp } from "../server/app.mjs";
 import { dayStatus, taipeiDay, weekDates } from "../server/domain.mjs";
 test("date and completion boundaries", () => {
@@ -10,8 +11,7 @@ test("date and completion boundaries", () => {
   );
   assert.equal(weekDates("2027-01-01")[0], "2026-12-28");
 });
-test("real API auth, isolation, group approval, idempotent checks and logout", async () => {
-  process.env.LEADER_SETUP_CODE = "test-private-setup";
+test("local API sessions, isolation, group approval, idempotent checks and logout", async () => {
   const { app, db } = createApp({
     dbPath: ":memory:",
     demo: false,
@@ -40,25 +40,20 @@ test("real API auth, isolation, group approval, idempotent checks and logout", a
   try {
     assert.equal((await call("/checks")).status, 401);
     assert.equal((await call("/demo", { role: "leader" })).status, 404);
-    const leader = await call("/register", {
-      username: "leader01",
-      name: "小組長",
-      password: "test-pass-12345",
-      leaderCode: "test-private-setup",
-    });
-    assert.equal(leader.status, 200);
-    const member = await call("/register", {
-      username: "member01",
-      name: "同名",
-      password: "test-pass-12345",
-      role: "leader",
-    });
-    const outsider = await call("/register", {
-      username: "outsider01",
-      name: "同名",
-      password: "test-pass-12345",
-    });
-    const uid = (await call("/me", null, member.cookie)).data.user.id;
+    assert.equal((await call("/register", { username: "removed" })).status, 404);
+    assert.equal((await call("/login", { username: "removed" })).status, 404);
+    const fixture = (id, name, role) => {
+      db.prepare("INSERT INTO users(id,name,role,joined) VALUES(?,?,?,?)").run(id, name, role, "2027-01-01");
+      const token = `test-${id}`;
+      db.prepare("INSERT INTO sessions(token,user_id,expires) VALUES(?,?,?)").run(
+        createHash("sha256").update(token).digest("hex"), id, Date.now() + 86400000,
+      );
+      return { cookie: `dw_session=${token}` };
+    };
+    const leader = fixture("leader-1", "小組長", "leader");
+    const member = fixture("member-1", "同名", "member");
+    const outsider = fixture("outsider-1", "同名", "member");
+    const uid = "member-1";
     assert.equal(
       (await call("/groups", { name: "illegal" }, member.cookie)).status,
       403,
@@ -193,23 +188,8 @@ test("real API auth, isolation, group approval, idempotent checks and logout", a
     );
     await call("/logout", {}, member.cookie);
     assert.equal((await call("/checks", null, member.cookie)).status, 401);
-    assert.equal(
-      (await call("/login", { username: "member01", password: "wrong" }))
-        .status,
-      401,
-    );
-    assert.equal(
-      (
-        await call("/login", {
-          username: "member01",
-          password: "test-pass-12345",
-        })
-      ).status,
-      200,
-    );
   } finally {
     await new Promise((r) => server.close(r));
     db.close();
-    delete process.env.LEADER_SETUP_CODE;
   }
 });

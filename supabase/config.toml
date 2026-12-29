@@ -2,4 +2,4 @@ project_id = "daily-word-web"
 [functions.reading-auth]
 verify_jwt = false
 # Authenticated routes validate user JWT with Supabase Auth getUser in the handler.
-# Registration is rate-limited by PostgreSQL. No blanket service-role proxy exists.
+# Password registration is removed. No blanket service-role proxy exists.

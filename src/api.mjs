@@ -8,7 +8,7 @@ export const asset=path=>import.meta.env.BASE_URL+path;
 export async function api(path,body,method){
  if(error)throw error;
  if(cloud)return cloud(path,body,method);
- if(import.meta.env.PROD)throw Error('此網站尚未完成雲端設定，請管理者設定日同行 Supabase 專案');
+ if(import.meta.env.PROD)throw Error('此網站尚未完成雲端設定，請管理者設定讀經計畫 Supabase 專案');
  const response=await fetch('/api'+path,{method:method??(body?'POST':'GET'),headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
  const data=await response.json();if(!response.ok)throw Error(data.error||'連線失敗');return data;
 }
