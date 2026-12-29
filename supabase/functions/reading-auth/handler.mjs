@@ -36,12 +36,6 @@ export function createAuthHandler({makeClient,env}) {
     if(result.error)return reply(503,{error:'資格更新失敗，請稍後再試'});
     return reply(200,{ok:true});
    }
-   if(path==='text'){
-    if(!['cuv','nlt'].includes(body.version))return reply(400,{error:'譯本不存在'});
-    const downloaded=await admin.storage.from('dw-bible-texts').download(body.version+'.json');
-    if(downloaded.error){const status=Number(downloaded.error.statusCode??downloaded.error.status);if(status===404||status===400)return reply(200,{});return reply(503,{error:'經文載入失敗，請稍後重試'})}
-    const text=JSON.parse(await downloaded.data.text());return reply(200,text);
-   }
    return reply(404,{error:'找不到此功能'});
   } catch {return reply(500,{error:'暫時無法完成，請稍後再試'})}
  }

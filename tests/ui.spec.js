@@ -31,10 +31,13 @@ test("phone reading, persistent checks, reader, calendar, groups", async ({
     "true",
   );
   await page.getByRole("button", { name: "開始閱讀", exact: true }).click();
-  await expect(
-    page.getByText("此譯本經文內容尚未匯入。", { exact: false }),
-  ).toBeVisible();
-  await page.getByRole("combobox", { name: "經文版本" }).selectOption("nlt");
+  await expect(page.locator(".reader-version")).toHaveText("和合本");
+  await expect(page.locator(".scripture-chapter").first()).toBeVisible();
+  expect(await page.locator(".verse").count()).toBeGreaterThan(0);
+  await expect(page.getByRole("combobox", { name: "經文版本" })).toHaveCount(0);
+  await page.setViewportSize({ width: 320, height: 740 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect(page.locator(".reader-footer > button").nth(1)).toBeVisible();
   await page.screenshot({ path: "qa/phone-reader.png", fullPage: true });
   await page.getByRole("button", { name: "返回今日讀經" }).click();
   await page.getByRole("button", { name: "進度", exact: true }).click();

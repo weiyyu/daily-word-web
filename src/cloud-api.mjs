@@ -42,7 +42,6 @@ export function createCloudApi({client,url,key,siteUrl,lineEnabled=false}){
    unwrap(await client.auth.signInWithOAuth({provider:'custom:line-web',options:{redirectTo:siteUrl,scopes:'openid profile'}}));return {ok:true};
   }
   if(path==='/leader')return edge('leader',body);
-  if(path.startsWith('/text/'))return edge('text',{version:path.split('/').at(-1)});
   if(path==='/checks'&&verb==='GET')return readChecks();
   if(path==='/checks'&&verb==='PUT'){await rpc('dw_set_check',{p_date:body.date,p_part:body.part,p_done:body.done});return {ok:true}}
   if(path==='/groups'&&verb==='GET')return rpc('dw_my_groups');

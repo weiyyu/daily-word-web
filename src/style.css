@@ -764,11 +764,10 @@ progress::-webkit-progress-value {
   padding: 8px 13px;
   z-index: 2;
 }
-.reader-bar select {
-  border: 0;
-  background: var(--bg);
+.reader-version {
   color: var(--ink);
-  padding: 10px;
+  font-weight: 600;
+  font-size: 14px;
 }
 .reading-paper {
   padding: 35px 27px;
@@ -784,19 +783,43 @@ progress::-webkit-progress-value {
 .scripture {
   font-family: "Noto Serif TC", serif;
   font-size: var(--read-size);
-  line-height: 2;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.scripture p {
-  margin: 20px 0;
+.scripture-warning {
+  font: 13px/1.8 "Noto Sans TC", sans-serif;
+  color: var(--muted);
+  border-left: 3px solid #c39a59;
+  padding: 2px 0 2px 12px;
+  margin: 8px 0 28px;
+}
+.scripture-chapter {
+  padding-top: 20px;
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.scripture-chapter h2 {
+  font: 600 16px/1.6 "Noto Sans TC", sans-serif;
+  color: #537467;
+  margin-bottom: 17px;
+}
+.verse-flow {
+  line-height: 2.1;
+  text-align: left;
+}
+.verse {
+  display: inline;
+}
+.verse-missing {
+  color: var(--muted);
+  font: 13px/2.1 "Noto Sans TC", sans-serif;
 }
 .scripture sup {
   font:
-    11px "Noto Sans TC",
+    12px "Noto Sans TC",
     sans-serif;
   color: var(--muted);
-  margin-right: 7px;
+  margin-right: 4px;
 }
 .content-wait {
   border-top: 1px solid var(--line);

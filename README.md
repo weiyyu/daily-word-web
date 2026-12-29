@@ -23,22 +23,15 @@ Legacy self-hosted Node option only: `npm run build`, set environment variables 
 - Actual server-side SQLite persistence and HTTP-only sessions in the local self-hosted option. Public cloud sign-in uses LINE only; password registration and login endpoints have been removed without deleting legacy records.
 - LINE authorization-code callback and server verification via the official LINE ID-token verification endpoint, state/nonce validation, expiring one-time login state. Never authenticate using a client-supplied name or LINE user ID.
 - Group creation requires leader role. Role is granted via private admin setup code, not a self-selected role. Leaders can browse a paginated name/avatar directory and directly add registered users, granting progress visibility immediately. Invite-code self-application and leader approval remain an optional alternative. Only that group's leader sees active members' progress. Removal/exit revokes access without deleting personal progress; leaders can add the person again. Inform all users of this policy before LINE login.
-- CUV / NLT translation selector, font size and dark mode; missing content explicitly labelled, no invented Bible text.
+- User-provided CUV text, loaded by book as needed; font size and dark mode. Missing source verses are labelled, never invented or replaced with another translation.
 
 ## LINE setup (中文)
 
 雲端版請看 [LINE_SETUP_zh-TW.md](LINE_SETUP_zh-TW.md)。舊 Node callback (`/api/line/callback`) 僅適用本機/自架版本，不能填入 GitHub Pages 的 LINE Channel 設定。
 
-## 經文內容（稍後提供）
+## 經文內容
 
-尚未匯入任何經文正文。確認版本授權後再提供檔案；不用先自行整理成程式格式。
-目前預留 `content/cuv.json` 和 `content/nlt.json`（不在 public）。格式為「完整出處」對應節號與文字陣列，例如：
-
-```json
-{ "創世記 1-3": [ { "verse": "1:1", "text": "使用者提供且已獲授權的正文" } ] }
-```
-
-僅為資料結構範例，不是經文。可之後由章節化檔案產生，不必手工輸入 365 份。
+只有和合本。使用者提供的 `合併.csv` 以 `npm run import:cuv -- "C:\Users\weiyu\Desktop\經文整理\合併.csv"` 轉為 `public/bible/cuv/` 的逐書卷檔案；原 CSV 不放入儲存庫，新普及譯本欄位不會輸出。`manifest.json` 記錄來源 SHA-256、各書卷檔案 SHA-256、修正數量及節數。來源有 31,094 筆、74 個和合本空白節及 11 個未列出的節號；閱讀頁會明示，不擅自補字。匯入器統一書卷顯示名稱「啓示錄」→「啟示錄」；針對目前這份來源的固定 SHA-256，移除已確認為匯出雜訊的 2,715 個英文字母 `P`（涉及 2,421 節）。其他來源若出現英文字母會停止匯入，要求先人工檢查。`npm test` 會核對 66 卷、全年 365 天的範圍及輸出無英文字母。
 
 ## Verification / remaining release gates
 

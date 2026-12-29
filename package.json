@@ -7,6 +7,7 @@
     "dev": "node --env-file-if-exists=.env server/dev.mjs",
     "build": "vite build",
     "build:pages": "vite build --base=/daily-word-web/",
+    "import:cuv": "node scripts/import-cuv.mjs",
     "start": "node server/index.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:ui": "playwright test"
@@ -24,6 +25,7 @@
     "@electric-sql/pglite": "^0.6.4",
     "@playwright/test": "^1.66.1",
     "@vitejs/plugin-react": "^5.1.1",
+    "csv-parse": "^7.0.3",
     "supabase": "^3.8.0",
     "typescript": "^7.1.2",
     "vite": "^7.2.2"

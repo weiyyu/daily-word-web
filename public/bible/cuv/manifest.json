@@ -1,0 +1,607 @@
+{
+  "version": "cuv",
+  "sourceSha256": "08d9fb6ff9e7bd877e7f26d929a6a22b5c8828cd49578267cdcc5e5b4d8a9d03",
+  "repairs": {
+    "removedPFromRows": 2421,
+    "removedPCharacters": 2715
+  },
+  "rows": 31094,
+  "empty": 74,
+  "unlisted": 11,
+  "books": [
+    {
+      "id": "Gen",
+      "name": "創世記",
+      "chapters": 50,
+      "rows": 1533,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "75460a4128c5efe92d4c2dc265a0e4b27d4c2df2c2aee3b75a5b9347db9a9771"
+    },
+    {
+      "id": "Exod",
+      "name": "出埃及記",
+      "chapters": 40,
+      "rows": 1213,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "fcea9f6cdd4e1755420d9265c8c63386c42c2c11a19a3674c8198af360266b2e"
+    },
+    {
+      "id": "Lev",
+      "name": "利未記",
+      "chapters": 27,
+      "rows": 859,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "9033a0348a544e095a063f838cae207761215a7b205eb9d0d5e9002d87e1b04d"
+    },
+    {
+      "id": "Num",
+      "name": "民數記",
+      "chapters": 36,
+      "rows": 1288,
+      "empty": 16,
+      "unlisted": 0,
+      "sha256": "6b24ddc73074cce93c03513498cbea0060c932864ec485fbc22d9c2ad6dfa2ab"
+    },
+    {
+      "id": "Deut",
+      "name": "申命記",
+      "chapters": 34,
+      "rows": 959,
+      "empty": 8,
+      "unlisted": 0,
+      "sha256": "545ace8f35117e3283994d4acd36279a97bf14074a765f46903fc95a8ea91821"
+    },
+    {
+      "id": "Josh",
+      "name": "約書亞記",
+      "chapters": 24,
+      "rows": 658,
+      "empty": 2,
+      "unlisted": 0,
+      "sha256": "3e4bc1078547876ced1b2864e2ba814e2319afe03486230ee36b52910e55caba"
+    },
+    {
+      "id": "Judg",
+      "name": "士師記",
+      "chapters": 21,
+      "rows": 618,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "0e94d24e3b5d9cf288c0f78c90d54d3b241431fb80f8c9c9ec4cd53c8bbe45c1"
+    },
+    {
+      "id": "Ruth",
+      "name": "路得記",
+      "chapters": 4,
+      "rows": 85,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "f3877b8fb1e6aa864d33a6d25ac12124d215e6f458b8774f2f30d4672a3d309f"
+    },
+    {
+      "id": "1Sam",
+      "name": "撒母耳記上",
+      "chapters": 31,
+      "rows": 810,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "09795c5df045d50d1d380873a3540f7fe9b9c7b459b50f4e5768ad1865db5095"
+    },
+    {
+      "id": "2Sam",
+      "name": "撒母耳記下",
+      "chapters": 24,
+      "rows": 695,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "d9ded7bab20b1b8268a4fa8280c55141599e10a69c5ac2d187c87efc6a3d9851"
+    },
+    {
+      "id": "1Kgs",
+      "name": "列王紀上",
+      "chapters": 22,
+      "rows": 816,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "a46688bb155236e8561f1433ab6e0bddabcef837d2d32d9d912a9266af7bdc4d"
+    },
+    {
+      "id": "2Kgs",
+      "name": "列王紀下",
+      "chapters": 25,
+      "rows": 719,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "1d72102a5dbd896bc9b7f60dbf1715042d7f4688276b9237e4b152376e467c6d"
+    },
+    {
+      "id": "1Chr",
+      "name": "歷代志上",
+      "chapters": 29,
+      "rows": 943,
+      "empty": 4,
+      "unlisted": 0,
+      "sha256": "4304ce6d34b001ba2ad513853cc3e62f38abec119b579c59383c0a4caa82c182"
+    },
+    {
+      "id": "2Chr",
+      "name": "歷代志下",
+      "chapters": 36,
+      "rows": 822,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "5762cc25720697a0ad376994a5110de3cc836e6ed424f803bab676373be55ddb"
+    },
+    {
+      "id": "Ezra",
+      "name": "以斯拉記",
+      "chapters": 10,
+      "rows": 280,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "c7df4542a81bcd80a0330194b3e6bec511108266360103e53283f884e43e877e"
+    },
+    {
+      "id": "Neh",
+      "name": "尼希米記",
+      "chapters": 13,
+      "rows": 406,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "84e7023cb945013db92d71717cebb4e8f0e6f86dc50a67341fe5c2566de22216"
+    },
+    {
+      "id": "Esth",
+      "name": "以斯帖記",
+      "chapters": 10,
+      "rows": 167,
+      "empty": 2,
+      "unlisted": 0,
+      "sha256": "198110145a07df9c348312666702c886e6b80a40ea6cfc1983a43f11584d58fe"
+    },
+    {
+      "id": "Job",
+      "name": "約伯記",
+      "chapters": 42,
+      "rows": 1070,
+      "empty": 3,
+      "unlisted": 0,
+      "sha256": "99ea5c2fb053cf26e77138feda20f425ded608fdc87c496a4967209545dce665"
+    },
+    {
+      "id": "Ps",
+      "name": "詩篇",
+      "chapters": 150,
+      "rows": 2461,
+      "empty": 9,
+      "unlisted": 0,
+      "sha256": "7fad0bfdfc4234a835cd8f074e93b5dbc95484236b5cf461333a6d914e03724d"
+    },
+    {
+      "id": "Prov",
+      "name": "箴言",
+      "chapters": 31,
+      "rows": 915,
+      "empty": 2,
+      "unlisted": 0,
+      "sha256": "24fe4578f8e3ecf57f5cd211e3697a07f25602c466304982e812a4548f0d5608"
+    },
+    {
+      "id": "Eccl",
+      "name": "傳道書",
+      "chapters": 12,
+      "rows": 222,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "6b7b0f39783dd63304e5280f53daae34b2d1401183fdc7f95e45a7b68477b0c9"
+    },
+    {
+      "id": "Song",
+      "name": "雅歌",
+      "chapters": 8,
+      "rows": 117,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "44c9b6b45d4d8acf1554f5c7ba2576379f88174dc2e49912676d8fe4fc9b712c"
+    },
+    {
+      "id": "Isa",
+      "name": "以賽亞書",
+      "chapters": 66,
+      "rows": 1292,
+      "empty": 2,
+      "unlisted": 0,
+      "sha256": "bd5aaf814fccd23bb0533ccd6dbb0d99b874003ac56b41bcf0c49d5612cbb001"
+    },
+    {
+      "id": "Jer",
+      "name": "耶利米書",
+      "chapters": 52,
+      "rows": 1364,
+      "empty": 3,
+      "unlisted": 0,
+      "sha256": "0146a648809d3f540899c31369d6e8b82157df7d44493587becfeed91a6df5f1"
+    },
+    {
+      "id": "Lam",
+      "name": "耶利米哀歌",
+      "chapters": 5,
+      "rows": 154,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "b4bb13939074bdbea6ea42fdc2b85dbc436046a03154d87b7ac3ab5b459bc53c"
+    },
+    {
+      "id": "Ezek",
+      "name": "以西結書",
+      "chapters": 48,
+      "rows": 1273,
+      "empty": 3,
+      "unlisted": 0,
+      "sha256": "6339a87eccfef8e3aa1edb04d051607c210c0396a449e960becfdd5f0cfe2ecd"
+    },
+    {
+      "id": "Dan",
+      "name": "但以理書",
+      "chapters": 12,
+      "rows": 357,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "aafecd67cffd00374da1e80596be3c1dc43f856c6ea8524c50ccb188a6452911"
+    },
+    {
+      "id": "Hos",
+      "name": "何西阿書",
+      "chapters": 14,
+      "rows": 197,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "8186bdf1cca481f2a0ff908adf02d0b3f1504ad6a8f651af6f9f265ac9ab0bba"
+    },
+    {
+      "id": "Joel",
+      "name": "約珥書",
+      "chapters": 3,
+      "rows": 73,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "00e51ae48685424a9a0920d09e5fd57873ddce69ca1fd004c515549ab7ccda66"
+    },
+    {
+      "id": "Amos",
+      "name": "阿摩司書",
+      "chapters": 9,
+      "rows": 146,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "5cb38802044e2da5e6ef6b82cc53b141865d7dbcf6b88c05b5700dc1323fe563"
+    },
+    {
+      "id": "Obad",
+      "name": "俄巴底亞書",
+      "chapters": 1,
+      "rows": 21,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "9cfc0657de1bbc62704ca5d16e23b02d033ca3fcb299e964e8b8ddf30e8c6197"
+    },
+    {
+      "id": "Jonah",
+      "name": "約拿書",
+      "chapters": 4,
+      "rows": 48,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "31885910c58d2875d5e4a6d16fc33f811fb0391effdb41dbc696cf60a13d8c45"
+    },
+    {
+      "id": "Mic",
+      "name": "彌迦書",
+      "chapters": 7,
+      "rows": 105,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "10cb048fa43e9e06611d87866505050fb507fd7181da5433474418f3e035fdab"
+    },
+    {
+      "id": "Nah",
+      "name": "那鴻書",
+      "chapters": 3,
+      "rows": 47,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "bdc123ac415b81c1576c9ac4011465c4ad653b108a41623b87e60ee52e8fe5a1"
+    },
+    {
+      "id": "Hab",
+      "name": "哈巴谷書",
+      "chapters": 3,
+      "rows": 56,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "67bd1820734fd647260767dbaadbea77dcab0bc79ff4fb42460feee83ae64af1"
+    },
+    {
+      "id": "Zeph",
+      "name": "西番雅書",
+      "chapters": 3,
+      "rows": 53,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "6736c7b7c542c53916b7765a019f11e0b625edb6874df386c90be50b35f5035d"
+    },
+    {
+      "id": "Hag",
+      "name": "哈該書",
+      "chapters": 2,
+      "rows": 38,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "95ed757c642281fcc1305560e328d1fce58a976fcd5b33a18f0e98145de2def9"
+    },
+    {
+      "id": "Zech",
+      "name": "撒迦利亞書",
+      "chapters": 14,
+      "rows": 211,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "a0906b8367fca29b9ec788bc081788f36dcd9b502f8bb82929caff570c1ca7c7"
+    },
+    {
+      "id": "Mal",
+      "name": "瑪拉基書",
+      "chapters": 4,
+      "rows": 55,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "2490068d11a60d5a9fd5c0ee96c0dd86e2c1a7f06132bffeeae24145a4192529"
+    },
+    {
+      "id": "Matt",
+      "name": "馬太福音",
+      "chapters": 28,
+      "rows": 1069,
+      "empty": 0,
+      "unlisted": 2,
+      "sha256": "3fb69e30280cbf6b5072285bbfe868f8cf770cd88984f89ed41933a63c52c8ce"
+    },
+    {
+      "id": "Mark",
+      "name": "馬可福音",
+      "chapters": 16,
+      "rows": 676,
+      "empty": 0,
+      "unlisted": 2,
+      "sha256": "e58594366e2abe35684b779f643f6c03a3cb65481670b14057420cf90f0c6425"
+    },
+    {
+      "id": "Luke",
+      "name": "路加福音",
+      "chapters": 24,
+      "rows": 1149,
+      "empty": 3,
+      "unlisted": 2,
+      "sha256": "a93d5aa26b0df064163d5cb4b8322ab5e168f5d3c45da3ebc578a07378e6ed71"
+    },
+    {
+      "id": "John",
+      "name": "約翰福音",
+      "chapters": 21,
+      "rows": 878,
+      "empty": 1,
+      "unlisted": 1,
+      "sha256": "03c7f33864acf8a863370df07bce273df8e7f122a4b43c91abbdfa3bb2199d05"
+    },
+    {
+      "id": "Acts",
+      "name": "使徒行傳",
+      "chapters": 28,
+      "rows": 1003,
+      "empty": 2,
+      "unlisted": 4,
+      "sha256": "9b5b7ba68d552e3bf0f2da19cdbcb3c7d3afe8a62ea54e3adcfd50fe7b1cc65f"
+    },
+    {
+      "id": "Rom",
+      "name": "羅馬書",
+      "chapters": 16,
+      "rows": 433,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "71c0a332d081b266bb698eb6c2cd33b29f4c1d6180fd43b14338f5c24bc219a8"
+    },
+    {
+      "id": "1Cor",
+      "name": "哥林多前書",
+      "chapters": 16,
+      "rows": 437,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "3b4104cb5aa196b9e1f90360110f4934dc68983457e6f1c4b2e98a7fef03f5ac"
+    },
+    {
+      "id": "2Cor",
+      "name": "哥林多後書",
+      "chapters": 13,
+      "rows": 257,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "7efe468975bf291404f5dda75b148da2ac832bceda662a92ad3cbc914fd38541"
+    },
+    {
+      "id": "Gal",
+      "name": "加拉太書",
+      "chapters": 6,
+      "rows": 149,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "9a8d8005430e5c76255e3cc6dc47f8c14f38feb963a871618d97bc5577fdc6ba"
+    },
+    {
+      "id": "Eph",
+      "name": "以弗所書",
+      "chapters": 6,
+      "rows": 155,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "c728423f8d1d44e974074f9203fc6e6cac05ecd6ab65e2b1a5fca28371372453"
+    },
+    {
+      "id": "Phil",
+      "name": "腓立比書",
+      "chapters": 4,
+      "rows": 104,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "61bf1a7ecb170d7d5f1ce726734a96c859707a72a89e6ef197a9127ba343837a"
+    },
+    {
+      "id": "Col",
+      "name": "歌羅西書",
+      "chapters": 4,
+      "rows": 95,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "2c70479d52fe39e614e883d6cee3cf4d6bf6b14afd0b6255989708467b0ed384"
+    },
+    {
+      "id": "1Thess",
+      "name": "帖撒羅尼迦前書",
+      "chapters": 5,
+      "rows": 89,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "3f53ceb1706aca3ff08c3a35a12c26b0b77a5afd5eb549a0e7688c00728b09a3"
+    },
+    {
+      "id": "2Thess",
+      "name": "帖撒羅尼迦後書",
+      "chapters": 3,
+      "rows": 47,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "997bff625c500cc7157329c67b434f1038de27c03e33a3aabc39840c14159dc4"
+    },
+    {
+      "id": "1Tim",
+      "name": "提摩太前書",
+      "chapters": 6,
+      "rows": 113,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "764d8152a548b9c6dbdcdafda5bcfbe7edea630dff0aff1d5b27225da9a9e2fc"
+    },
+    {
+      "id": "2Tim",
+      "name": "提摩太後書",
+      "chapters": 4,
+      "rows": 83,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "e3327ef736b2dec45a9f54bc9a4b55919da217cd3a75c588d2c6adafd89bcc62"
+    },
+    {
+      "id": "Titus",
+      "name": "提多書",
+      "chapters": 3,
+      "rows": 46,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "8b480fb3b677c7a055ad26fed9162f55207e41927f95a0f0f73e715229e6c18a"
+    },
+    {
+      "id": "Phlm",
+      "name": "腓利門書",
+      "chapters": 1,
+      "rows": 25,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "dae70e28ca547e6f85f49605f09b18397e6c01925340a0c307f1afbd1a0710bf"
+    },
+    {
+      "id": "Heb",
+      "name": "希伯來書",
+      "chapters": 13,
+      "rows": 303,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "f710007e6afb4808584d30598084bb8672249d3f1d015b42507e80d52ba045c0"
+    },
+    {
+      "id": "Jas",
+      "name": "雅各書",
+      "chapters": 5,
+      "rows": 108,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "6b87dc539da0c543abda13f2ce5b55f8002b80a307f8b7d2eff5aa6504214f87"
+    },
+    {
+      "id": "1Pet",
+      "name": "彼得前書",
+      "chapters": 5,
+      "rows": 105,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "a026b196611341d55aff0d211e43a0420e7881fbd7e03c91ab0eaa368fa2e038"
+    },
+    {
+      "id": "2Pet",
+      "name": "彼得後書",
+      "chapters": 3,
+      "rows": 61,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "ecb39d3ac419402908a9d4085442e3dd2a4c3dd8a81a02889b8a36f1a868e69b"
+    },
+    {
+      "id": "1John",
+      "name": "約翰一書",
+      "chapters": 5,
+      "rows": 105,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "ef77b92227954e777899d8ab181c8c236d61d70ebda500420c7dc39c9a9da192"
+    },
+    {
+      "id": "2John",
+      "name": "約翰二書",
+      "chapters": 1,
+      "rows": 13,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "c924abb37a3c8b52e19877c0a853bb9566827b33813ddb3dc63e29cf7ec75b04"
+    },
+    {
+      "id": "3John",
+      "name": "約翰三書",
+      "chapters": 1,
+      "rows": 15,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "afd688d5a2d530d3a2b306c2f8d0ca26192b5cb04e36fae558f6667bcc36abda"
+    },
+    {
+      "id": "Jude",
+      "name": "猶大書",
+      "chapters": 1,
+      "rows": 25,
+      "empty": 0,
+      "unlisted": 0,
+      "sha256": "cdc51e530070702674386771609252bd56cc6dd571cc8f8d05f45c9161963179"
+    },
+    {
+      "id": "Rev",
+      "name": "啟示錄",
+      "chapters": 22,
+      "rows": 405,
+      "empty": 1,
+      "unlisted": 0,
+      "sha256": "fae4b7827ff634d775de4cf00da3dceceab904a550b190c887dd921806a9176c"
+    }
+  ]
+}

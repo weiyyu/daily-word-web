@@ -20,6 +20,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { dayStatus, weekDates } from "../server/domain.mjs";
+import { parseReadingReference, versesForReference } from "./reading.mjs";
 import { api, asset, startLineLogin } from "./api.mjs";
 import "./style.css";
 const display = (d) =>
@@ -66,21 +67,26 @@ function App() {
     [busy, B] = useState(false),
     [loaded, L] = useState(false),
     [sync, Q] = useState("已儲存");
-  const [version, V] = useState(localStorage.getItem("dw-version") || "cuv"),
-    [size, Z] = useState(Number(localStorage.getItem("dw-size")) || 20),
+  const [size, Z] = useState(Number(localStorage.getItem("dw-size")) || 20),
     [dark, A] = useState(localStorage.getItem("dw-dark") === "1"),
-    [texts, TX] = useState({});
+    [bibleManifest, BM] = useState(null),
+    [bookTexts, BT] = useState({});
   const [member, MB] = useState(null);
   useEffect(() => {
     Promise.all([
       api("/config"),
       api("/me"),
       fetch(asset("plan-2027.json")).then((r) => r.json()),
+      fetch(asset("bible/cuv/manifest.json")).then((r) => {
+        if (!r.ok) throw Error("經文目錄載入失敗");
+        return r.json();
+      }),
     ])
-      .then(([c, m, p]) => {
+      .then(([c, m, p, manifest]) => {
         C(c);
         U(m.user);
         P(p);
+        BM(manifest);
         const day =
           c.today < "2027-01-01"
             ? "2027-01-01"
@@ -120,13 +126,6 @@ function App() {
     return () => clearInterval(timer);
   }, []);
   useEffect(() => {
-    if (user)
-      api("/text/" + version)
-        .then(TX)
-        .catch((e) => E(e.message));
-    localStorage.setItem("dw-version", version);
-  }, [version, user?.id]);
-  useEffect(() => {
     localStorage.setItem("dw-size", String(size));
     localStorage.setItem("dw-dark", dark ? "1" : "0");
   }, [size, dark]);
@@ -161,6 +160,37 @@ function App() {
   }
   const day = plan.find((p) => p.date === date),
     finished = plan.filter((p) => dayStatus(p, checks) === "complete").length;
+  const readingReference = reader === null ? null : day?.references[reader];
+  const readingBookName = readingReference
+    ? parseReadingReference(readingReference).bookName
+    : null;
+  const readingBook = bibleManifest?.books.find((book) => book.name === readingBookName);
+  const readingBookState = readingBook ? bookTexts[readingBook.id] : null;
+  const readingSections = readingBookState?.status === "ready"
+    ? versesForReference(readingReference, readingBookState.data)
+    : [];
+  const missingVerses = readingSections.reduce(
+    (count, section) => count + section.verses.filter((verse) => !verse.text?.trim()).length,
+    0,
+  );
+  useEffect(() => {
+    if (!readingBook || bookTexts[readingBook.id]) return;
+    const id = readingBook.id;
+    BT((current) => ({ ...current, [id]: { status: "loading" } }));
+    fetch(asset(`bible/cuv/${id}.json`))
+      .then((response) => {
+        if (!response.ok) throw Error("經文載入失敗");
+        return response.json();
+      })
+      .then((data) => {
+        if (data.id !== id || data.name !== readingBook.name) throw Error("經文資料與書卷不符");
+        BT((current) => ({ ...current, [id]: { status: "ready", data } }));
+      })
+      .catch((error) => BT((current) => ({ ...current, [id]: { status: "error", error: error.message } })));
+  }, [readingBook?.id, bookTexts]);
+  useEffect(() => {
+    if (reader !== null) window.scrollTo(0, 0);
+  }, [reader, date]);
   const today = config?.today,
     week = weekDates(date),
     weekDone = plan.filter(
@@ -306,14 +336,7 @@ function App() {
             <Icon label="返回今日讀經" onClick={() => R(null)}>
               <ChevronLeft />
             </Icon>
-            <select
-              aria-label="經文版本"
-              value={version}
-              onChange={(e) => V(e.target.value)}
-            >
-              <option value="cuv">和合本</option>
-              <option value="nlt">新普及譯本</option>
-            </select>
+            <span className="reader-version">和合本</span>
             <Icon label="閱讀設定" onClick={() => S("settings")}>
               <Type size={21} />
             </Icon>
@@ -322,27 +345,43 @@ function App() {
             <small>
               {fmt(date)} · 第 {reader + 1} / {day.references.length} 段
             </small>
-            <h1>{day.references[reader]}</h1>
-            {texts[day.references[reader]] ? (
+            <h1>{readingReference}</h1>
+            {readingBookState?.status === "ready" ? (
               <div className="scripture">
-                {texts[day.references[reader]].map((v, i) => (
-                  <p key={i}>
-                    <sup>{v.verse}</sup>
-                    {v.text}
+                {missingVerses > 0 && (
+                  <p className="scripture-warning">
+                    來源檔有 {missingVerses} 節沒有獨立文字，已在原節號標示；可對照手邊的聖經閱讀。
                   </p>
+                )}
+                {readingSections.map((section) => (
+                  <section className="scripture-chapter" key={section.chapter}>
+                    <h2>{readingBookName} 第 {section.chapter} 章</h2>
+                    <p className="verse-flow">
+                      {section.verses.map((verse) => (
+                        <span className={verse.text?.trim() ? "verse" : "verse verse-missing"} key={verse.verse}>
+                          <sup>{verse.verse}</sup>
+                          {verse.text?.trim() ? verse.text : "〔原檔無獨立文字〕"}{" "}
+                        </span>
+                      ))}
+                    </p>
+                  </section>
                 ))}
               </div>
-            ) : (
-              <div className="content-wait">
+            ) : readingBookState?.status === "error" || !readingBook ? (
+              <div className="content-wait" role="alert">
                 <BookOpen size={36} />
-                <h2>今天，從這段開始。</h2>
-                <p>
-                  此譯本經文內容尚未匯入。
-                  <br />
-                  可以使用你的聖經閱讀
-                  <br />
-                  <strong>{day.references[reader]}</strong>，讀完後在這裡記錄。
-                </p>
+                <h2>經文暫時無法載入</h2>
+                <p>{readingBookState?.error || "找不到這段經文的書卷資料"}</p>
+                {readingBook && <button className="secondary" onClick={() => BT((current) => {
+                  const next = { ...current };
+                  delete next[readingBook.id];
+                  return next;
+                })}>重試</button>}
+              </div>
+            ) : (
+              <div className="content-wait" role="status">
+                <BookOpen size={36} />
+                <h2>正在載入經文</h2>
               </div>
             )}
           </div>
@@ -596,7 +635,7 @@ function App() {
                 </span>
               </div>
               <p className="muted">
-                可以回到任何一天補讀。紀錄會保留實際勾選時間，不因更換譯本而重複計算。
+                可以回到任何一天補讀。紀錄會保留實際勾選時間。
               </p>
             </>
           )}

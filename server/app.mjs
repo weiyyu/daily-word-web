@@ -454,12 +454,6 @@ export function createApp(options = {}) {
         .all(req.params.uid),
     );
   });
-  app.get("/api/text/:version", auth, (req, res) => {
-    if (!["cuv", "nlt"].includes(req.params.version))
-      throw fail(400, "譯本不存在");
-    const file = resolve(root, "content", req.params.version + ".json");
-    res.json(existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {});
-  });
   app.use("/api", (req, res) =>
     res.status(404).json({ error: "找不到此功能" }),
   );
